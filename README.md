@@ -1,2 +1,2 @@
 # red-ghost
-RED-GHOST // ULTIMATUM
+RED-GHOST // ME AND PROJECTS 
