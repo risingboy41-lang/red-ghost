@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09251b">
+<title>CRICKET HQ V13 — Complete Cricket Edition</title>
+<style>
+:root{
+  --bg:#07130e;
+  --panel:#10251a;
+  --panel2:#163324;
+  --panel3:#1d4030;
+  --line:#2e6045;
+  --green:#35d07f;
+  --green2:#79e6a5;
+  --text:#f3fff6;
+  --muted:#a8c5b2;
+  --red:#e45b5b;
+  --gold:#f0c86b;
+  --blue:#75b8ef;
+  --shadow:0 12px 32px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  padding:0 0 45px;
+  background:
+    radial-gradient(ellipse at 50% -15%,#1a5536 0,transparent 48%),
+    linear-gradient(160deg,#081810,#07130e 55%,#0b1b13);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{
+  border:1px solid #39965f;
+  border-radius:10px;
+  padding:11px 15px;
+  color:white;
+  background:linear-gradient(135deg,#16864c,#0d6036);
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .12s,filter .12s,opacity .12s;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:#213d2d;border-color:#416a50}
+button.danger{background:linear-gradient(135deg,#a83b3b,#762929);border-color:#c45a5a}
+button.gold{background:linear-gradient(135deg,#a77a24,#735018);border-color:#d2a84c}
+button.ghost{background:transparent;border-color:#477257;color:var(--green2)}
+button.small{padding:7px 10px;font-size:12px}
+input,select{
+  width:100%;
+  border:1px solid #3c7251;
+  border-radius:9px;
+  padding:12px;
+  margin:7px 0;
+  background:#091a11;
+  color:white;
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px #35d07f25}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+header{
+  padding:23px 17px 19px;
+  background:linear-gradient(115deg,#062719,#12613b 65%,#0b3825);
+  border-bottom:2px solid var(--green);
+  box-shadow:var(--shadow);
+}
+.header-inner{max-width:1100px;margin:auto}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;color:#8af0ae;font-size:27px;letter-spacing:1px}
+header p{margin:8px 0 0;color:#d3f7df;font-size:13px}
+.version{font-size:11px;color:#d9ffe6;border:1px solid #8de6ac66;padding:6px 9px;border-radius:20px}
+nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:7px;overflow-x:auto;
+  padding:10px max(12px,calc((100% - 1100px)/2));
+  background:#091b12ed;
+  border-bottom:1px solid #28543b;
+  backdrop-filter:blur(10px);
+}
+nav button{white-space:nowrap;background:transparent;border-color:transparent;color:#c4ddcc;padding:10px 13px}
+nav button.active{background:#176b42;border-color:#43bd78;color:white;box-shadow:0 0 13px #27ae6040}
+main{max-width:1100px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block;animation:appear .18s ease}
+@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{margin:0 0 14px;color:var(--green2);font-size:22px}
+h3{color:#8be9aa;margin:0 0 10px}
+h4{color:#b8f2ca;margin:15px 0 7px}
+p{line-height:1.45}
+.muted,.small{color:var(--muted);font-size:13px}
+.card,.panel{
+  background:linear-gradient(145deg,#142e20,#0d2117);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:0 5px 18px #0003;
+}
+.hero{
+  position:relative;overflow:hidden;
+  padding:23px 19px;min-height:160px;
+  border:1px solid #43bd78;border-radius:18px;
+  margin:3px 0 19px;
+  background:linear-gradient(90deg,#041a10ee 0%,#06351fbb 58%,#09231655 100%),url('cricket-hq-stadium-cover.webp') center 55%/cover;
+  box-shadow:var(--shadow);
+}
+.hero h2{font-size:26px;color:white;margin:0 0 8px;position:relative;z-index:2}
+.hero p{margin:0;color:#d2f5df;font-size:13px;position:relative;z-index:2}
+.hero .tagline{margin-top:13px;font-size:11px;letter-spacing:1.5px;color:#9ff0b8}
+.hero-art{display:none}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{
+  background:linear-gradient(145deg,#1c4931,#11291c);
+  border:1px solid #356c4b;border-radius:13px;padding:14px;
+}
+.stat strong{display:block;color:#8af0ae;font-size:28px;margin-top:6px}
+.stat span{font-size:11px;color:#b4d1bd;letter-spacing:.6px}
+.score{font-size:37px;text-align:center;font-weight:bold;color:var(--green2);font-variant-numeric:tabular-nums}
+.team-row,.fixture-row,.player-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#193a29;border:1px solid #315e43;border-radius:10px;
+  padding:11px 12px;margin:8px 0;
+}
+.team-row .name,.player-row .name{font-weight:bold;flex:1;min-width:0;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;font-size:11px;background:#244a33;color:#bdf3ce;border:1px solid #3d7954}
+.pill.live{background:#5a3a14;color:#ffe1a0;border-color:#a77a24}
+.pill.done{background:#164b31;color:#a9f2c3}
+.pill.tie{background:#463a16;color:#ffe6a3}
+.pill.upcoming{background:#243a4d;color:#c4e2ff;border-color:#426b8d}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.check-row{display:flex;align-items:center;gap:7px;padding:9px;background:#10271d;border:1px solid #28543d;border-radius:8px}
+.check-row input{width:auto;margin:0}
+.grid button{padding:16px 5px;font-size:18px}
+.extras{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.extras button{background:#294a36}
+.section-title{color:var(--green2);margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;min-width:430px}
+.table-wrap{overflow-x:auto;border-radius:9px}
+th,td{padding:10px 7px;text-align:center;border-bottom:1px solid #345641;white-space:nowrap}
+th{color:#91edaf;background:#183a28}
+td:first-child,th:first-child{text-align:left}
+tr.highlight td{background:#214b32}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #41664e;border-radius:12px;margin:10px 0}
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.preset-card{position:relative;overflow:hidden;min-height:112px;border:1px solid #4b9364;border-radius:13px;padding:13px;background:linear-gradient(135deg,#071b13dd,#0c4b2caa),url('cricket-hq-stadium-cover.webp') center/cover;display:flex;flex-direction:column;justify-content:flex-end}
+.preset-card strong{font-size:17px;color:#fff}
+.preset-card span{font-size:11px;color:#c7f2d4;margin-top:4px}
+.venue-chip{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:20px;background:#244b36;color:#c9f6d7;font-size:11px;border:1px solid #4b805c}
+.notice{padding:11px 13px;border-left:3px solid var(--gold);background:#3c3219;color:#f8e7b8;border-radius:7px;font-size:13px;margin:10px 0}
+.success{padding:11px 13px;border-left:3px solid var(--green);background:#153a27;color:#c9f6d7;border-radius:7px;font-size:13px;margin:10px 0}
+.danger-text{color:#ffaaaa}
+hr{border:0;border-top:1px solid #315e43;margin:16px 0}
+select.compact{max-width:100%;margin:3px 0}
+.score-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score-controls .card{margin:5px 0}
+.player-selects{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.player-selects label{margin:0}
+footer{text-align:center;color:#6f9580;font-size:11px;padding:25px 10px}
+.hidden{display:none!important}
+#toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:#e6ffed;color:#0c2a18;padding:11px 16px;border-radius:10px;
+  font-size:13px;font-weight:bold;box-shadow:var(--shadow);z-index:99;
+  display:none;max-width:90%;text-align:center;
+}
+@media(max-width:700px){
+  main{padding:11px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .three-col{grid-template-columns:repeat(2,1fr)}
+  .player-selects{grid-template-columns:1fr}
+  .hero{padding:20px 14px}
+  .hero h2{font-size:22px}
+  .hero-art{display:none}
+  .preset-grid{grid-template-columns:1fr}
+  h1{font-size:23px}
+}
+@media(max-width:390px){
+  .three-col{grid-template-columns:1fr 1fr}
+  .grid button{padding:14px 3px}
+  .score{font-size:32px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <h1>CRICKET HQ 🏏</h1>
+      <span class="version">V13 — POLISHED EDITION</span>
+    </div>
+    <p>Your Cricket. Your Tournament. Your Rules.</p>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-page="home" onclick="openPage('home',this)">Home</button>
+  <button data-page="teams" onclick="openPage('teams',this)">National Teams</button>
+  <button data-page="leagueTeams" onclick="openPage('leagueTeams',this)">League Teams</button>
+  <button data-page="create" onclick="openPage('create',this)">Create</button>
+  <button data-page="fixtures" onclick="openPage('fixtures',this)">Fixtures</button>
+  <button data-page="scoring" onclick="activeMatchContext=null;openPage('scoring',this)">Scoring</button>
+  <button data-page="table" onclick="openPage('table',this)">Table</button>
+  <button data-page="squads" onclick="openPage('squads',this)">Squads</button>
+  <button data-page="playoffs" onclick="openPage('playoffs',this)">Playoffs</button>
+  <button data-page="cabinet" onclick="openPage('cabinet',this)">🏆 Trophy Cabinet</button>
+  <button data-page="stats" onclick="openPage('stats',this)">📊 Stats</button>
+  <button data-page="series" onclick="openPage('series',this)">🏏 Series</button>
+  <button data-page="league" onclick="openPage('league',this)">🏆 Leagues</button>
+  <button data-page="tests" onclick="openPage('tests',this)">🏏 Test Cricket</button>
+  <button data-page="data" onclick="openPage('data',this)">Backup</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <h2>THE HOME OF YOUR CRICKET</h2>
+    <p>Build teams. Run tournaments. Create champions.</p>
+    <p class="tagline">MANAGE • PLAY • COMPETE • WIN</p><p class="tagline">INTERNATIONAL • FRANCHISE • TEST CRICKET</p>
+    <svg class="hero-art" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 100 Q100 15 195 100 L195 145 Q100 75 5 145Z" fill="#0b4c30" stroke="#8be5a9" stroke-width="2"/>
+      <path d="M72 82 L128 82 L145 175 L55 175Z" fill="#b5a56a"/>
+      <path d="M83 105 L117 105 M76 160 L124 160" stroke="white" stroke-width="2"/>
+      <g stroke="#fff4d5" stroke-width="4"><path d="M88 95 V77 M100 95 V77 M112 95 V77 M86 77 H114"/></g>
+      <circle cx="145" cy="85" r="15" fill="#d93636" stroke="#ff8585" stroke-width="2"/>
+      <path d="M137 73 Q150 85 153 97" fill="none" stroke="white" stroke-width="2"/>
+    </svg>
+  </div>
+  <h2>Dashboard</h2>
+  <div class="stat-grid">
+    <div class="stat"><span>NATIONAL TEAMS</span><strong id="statTeams">0</strong></div>
+    <div class="stat"><span>TOURNAMENT MATCHES</span><strong id="statMatches">0</strong></div>
+    <div class="stat"><span>COMPLETED</span><strong id="statCompleted">0</strong></div>
+    <div class="stat"><span>PLAYERS</span><strong id="statPlayers">0</strong></div>
+  </div>
+  <div class="card">
+    <h3>Current Tournament</h3>
+    <p id="homeTournament" class="muted">No tournament created yet.</p>
+    <div class="actions">
+      <button onclick="openPage('create')">Create tournament</button>
+      <button class="secondary" onclick="openPage('fixtures')">View fixtures</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Engine features</h3>
+    <div class="two-col">
+      <div>✓ Manual ball-by-ball scoring</div>
+      <div>✓ Full match simulation</div>
+      <div>✓ Hybrid luck + manual control</div>
+      <div>✓ Manual & hybrid Series matches</div>
+      <div>✓ Manual & hybrid League matches</div>
+      <div>✓ Separate franchise team registry</div>
+      <div>✓ Pitch conditions</div>
+      <div>✓ Tournament simulation</div>
+      <div>✓ Batting scorecards</div>
+      <div>✓ Bowling scorecards</div>
+      <div>✓ Extras and wickets</div>
+      <div>✓ League points table</div>
+      <div>✓ NRR calculation</div>
+      <div>✓ Playoff progression</div>
+      <div>✓ Squad and leadership setup</div>
+      <div>✓ Trophy cabinet and saved champions</div>
+      <div>✓ Local save and backup</div>
+    </div>
+  </div>
+</section>
+
+<section id="teams" class="page">
+  <h2>Team Management</h2>
+  <div class="card">
+    <h3>International team presets</h3>
+    <p class="small">Load 10 national white-ball XIs — a combined ODI + T20I selection, editable in Squad Management.</p>
+    <button class="gold" onclick="loadInternationalXIs()">LOAD 10 INTERNATIONAL XIs</button>
+    <hr>
+    <h3>Register a team</h3>
+    <input id="teamName" maxlength="32" placeholder="Enter team name">
+    <button onclick="addTeam()">＋ Add Team</button>
+    <p class="small">Maximum 32 teams. Team names must be unique.</p>
+  </div>
+  <div class="card">
+    <h3>Registered teams <span class="pill" id="teamCount">0</span></h3>
+    <div id="teamList"></div>
+  </div>
+</section>
+
+<section id="leagueTeams" class="page">
+  <h2>🏟️ Franchise Team Management</h2>
+  <div class="card">
+    <h3>Register a league / franchise team</h3>
+    <input id="leagueTeamName" maxlength="32" placeholder="Enter franchise name">
+    <button onclick="addLeagueTeam()">＋ Add League Team</button>
+    <hr>
+    <h3>Move an existing team</h3>
+    <label>National team to move</label><select id="moveLeagueTeamSelect"></select>
+    <button class="secondary" onclick="moveNationalToLeagueTeam()">MOVE TO LEAGUE TEAMS</button>
+    <p class="small">Moving keeps its squad and leadership. A team currently used in your tournament or international series must be released from it first.</p>
+    <p class="small">League teams are separate from National Teams and appear only in the Leagues section. Use Squad Management to manage their players.</p>
+  </div>
+  <div class="card">
+    <h3>Registered league teams <span class="pill" id="leagueTeamCount">0</span></h3>
+    <div id="leagueTeamList"></div>
+  </div>
+</section>
+
+<section id="create" class="page">
+  <h2>Tournament Centre</h2>
+  <div class="card">
+    <h3>Create a new tournament</h3>
+    <label>Tournament name</label>
+    <input id="tourName" maxlength="50" placeholder="e.g. Champions Cup">
+    <label>Format</label>
+    <select id="tourFormat">
+      <option value="league">League — every team plays every other team</option>
+      <option value="knockout">Knockout — lose and you're out</option>
+    </select>
+    <label>Stadium / venue</label><select id="venueSelect"><option>Gaddafi Stadium, Lahore</option><option>National Bank Stadium, Karachi</option><option>Rawalpindi Cricket Stadium</option><option>Lord's, London</option><option>Melbourne Cricket Ground</option><option>Sydney Cricket Ground</option><option>Eden Gardens, Kolkata</option><option>Dubai International Cricket Stadium</option><option>Newlands, Cape Town</option><option>R. Premadasa Stadium, Colombo</option></select>
+    <label>Pitch condition</label>
+    <select id="pitchCondition">
+      <option value="balanced">Balanced pitch</option>
+      <option value="flat">Flat pitch — batting friendly</option>
+      <option value="green">Green pitch — pace and movement</option>
+      <option value="dry">Dry pitch — spin friendly</option>
+    </select>
+    <label>Overs per innings</label>
+    <select id="oversLimit">
+      <option value="5">5 overs</option>
+      <option value="10">10 overs</option>
+      <option value="20" selected>20 overs</option>
+      <option value="50">50 overs</option>
+    </select>
+    <h3 class="section-title">Select tournament teams</h3>
+    <div id="teamChoices"></div>
+    <div class="actions">
+      <button class="ghost small" onclick="selectAllTeams(true)">Select all</button>
+      <button class="ghost small" onclick="selectAllTeams(false)">Clear selection</button>
+    </div>
+    <div class="actions">
+      <button onclick="createTournament()">CREATE TOURNAMENT</button>
+      <button class="danger" onclick="deleteTournament()">DELETE TOURNAMENT</button>
+    </div>
+    <p class="small">Creating a new tournament replaces the current tournament, but keeps your registered teams and squads.</p>
+  </div>
+  <div class="card">
+    <h3>Tournament rules</h3>
+    <p class="small">League: 2 points for a win, 1 point each for a tie, 0 for a loss. NRR is calculated from recorded legal balls. Knockout matches use a Super Over if scores are level.</p>
+  </div>
+</section>
+
+<section id="fixtures" class="page">
+  <h2>Fixtures & Results</h2>
+  <div id="fixtureSummary" class="muted"></div>
+  <div class="actions">
+    <button class="gold" onclick="simulateTournament()">SIMULATE ALL REMAINING MATCHES</button>
+  </div>
+  <p class="small">Only upcoming matches are simulated. Existing results are kept.</p>
+  <div id="fixtureList"></div>
+</section>
+
+<section id="scoring" class="page">
+  <h2>Match Centre</h2>
+  <div class="card">
+    <label>Select match</label>
+    <select id="matchSelect" onchange="activeMatchContext=null;showMatch()"></select>
+    <div id="matchArea"><div class="empty">Create a tournament to get started.</div></div>
+  </div>
+</section>
+
+<section id="table" class="page">
+  <h2>Points Table</h2>
+  <div id="tableArea" class="card">No tournament created.</div>
+</section>
+
+<section id="squads" class="page">
+  <h2>Squad Management</h2>
+  <div class="card">
+    <label>Select team</label>
+    <select id="squadTeam" onchange="renderSquads()"></select>
+    <hr>
+    <h3>Add player</h3>
+    <input id="playerName" maxlength="35" placeholder="Player name">
+    <label>Player role</label>
+    <select id="playerRole">
+      <option>Opener</option>
+      <option>Top-order Batter</option>
+      <option>Middle-order Batter</option>
+      <option>Finisher</option>
+      <option>Wicketkeeper Batter</option>
+      <option>Fast Bowler</option>
+      <option>Medium Pacer</option>
+      <option>Leg Spinner</option>
+      <option>Off Spinner</option>
+      <option>Left-arm Spinner</option>
+      <option>Batting All-rounder</option>
+      <option>Bowling All-rounder</option>
+    </select>
+    <p class="small">Bowling options in manual matches are limited to Fast Bowler, Medium Pacer, Spinner and Bowling All-rounder roles.</p>
+    <button onclick="addPlayer()">＋ Add Player</button>
+  </div>
+  <div class="card">
+    <h3>Team squad</h3>
+    <div id="squadList"></div>
+  </div>
+  <div class="card">
+    <h3>Team leadership</h3>
+    <label>Captain</label>
+    <select id="captainSelect" onchange="saveLeadership('captain')"></select>
+    <label>Wicketkeeper</label>
+    <select id="keeperSelect" onchange="saveLeadership('keeper')"></select>
+  </div>
+</section>
+
+<section id="playoffs" class="page">
+  <h2>Playoff Centre</h2>
+  <div class="card">
+    <h3>League qualification</h3>
+    <p class="small">Complete all league fixtures, then qualify the top 2, 4 or 8 teams according to tournament size.</p>
+    <button onclick="generatePlayoffs()">GENERATE PLAYOFFS</button>
+    <button class="secondary" onclick="progressPlayoffs()">NEXT ROUND</button>
+  </div>
+  <div class="card">
+    <h3>Playoff bracket</h3>
+    <div id="playoffList"></div>
+  </div>
+  <div class="card" id="championCard">
+    <h3>Champion</h3>
+    <p class="muted">No champion yet.</p>
+  </div>
+</section>
+
+<section id="cabinet" class="page">
+  <h2>🏆 Trophy Cabinet</h2>
+  <p class="muted">Your saved tournament champions and honours.</p>
+  <div class="card">
+    <h3>Saved trophies <span class="pill" id="trophyCount">0</span></h3>
+    <div id="trophyList"><div class="empty">No trophies saved yet. Finish a tournament and save its trophy.</div></div>
+  </div>
+</section>
+
+
+<section id="stats" class="page">
+  <h2>📊 Statistics & Records</h2>
+  <div class="card">
+    <h3>Records Centre</h3>
+    <label>Statistics scope</label>
+    <select id="statsScope" onchange="renderStats()">
+      <option value="career">All-time Career Stats</option>
+      <option value="current">Current Tournament Stats</option>
+    </select>
+    <p class="small" id="statsDescription">Every completed match counts, whether its trophy is saved or not.</p>
+  </div>
+  <div id="statsArea">
+    <div class="empty">Complete matches to build your records.</div>
+  </div>
+</section>
+
+<section id="series" class="page">
+  <h2>🏏 International Series Centre</h2>
+  <div class="card">
+    <h3>Create a Series</h3>
+    <label>Series name</label>
+    <input id="seriesName" maxlength="50" placeholder="e.g. Pakistan vs Australia">
+    <label>Match format</label>
+    <select id="seriesFormat"><option value="odi">ODI — 50 overs</option><option value="t20">T20I — 20 overs</option></select>
+    <label>Number of matches</label>
+    <select id="seriesCount"><option value="3">3 matches</option><option value="5">5 matches</option><option value="7">7 matches</option></select>
+    <label>Pitch condition</label>
+    <select id="seriesPitch"><option value="balanced">Balanced pitch</option><option value="flat">Flat pitch — batting friendly</option><option value="green">Green pitch — pace and movement</option><option value="dry">Dry pitch — spin friendly</option></select>
+    <label>Home team</label><select id="seriesHome"></select>
+    <label>Away team</label><select id="seriesAway"></select>
+    <button onclick="createSeries()">CREATE SERIES</button>
+    <p class="small">Play each series match manually, in Hybrid mode, or simulate it. Series results stay separate from your main tournament.</p>
+  </div>
+  <div class="card"><h3>Current Series</h3>
+    <div id="seriesSummary"><div class="empty">No series created yet.</div></div>
+    <div id="seriesMatches"></div>
+    <div id="seriesScorecard"></div>
+    <div class="actions"><button class="gold" onclick="simulateSeries()">SIMULATE ALL REMAINING MATCHES</button><button class="danger" onclick="deleteSeries()">DELETE CURRENT SERIES</button></div>
+  </div>
+</section>
+
+<section id="league" class="page">
+  <h2>🏆 Franchise League Centre</h2>
+  <div class="card">
+    <h3>Quick-start league presets</h3>
+    <p class="small">Load franchise teams into League Teams, then create a season. Existing teams and squads are preserved; add or edit franchise players in Squad Management.</p>
+    <div class="preset-grid">
+      <div class="preset-card"><strong>IPL</strong><span>10 franchises · T20 · Double round-robin</span><button class="small" onclick="loadLeaguePreset('ipl')">LOAD IPL</button></div>
+      <div class="preset-card"><strong>PSL</strong><span>8 franchises · T20 · Single round-robin</span><button class="small" onclick="loadLeaguePreset('psl')">LOAD PSL</button></div>
+      <div class="preset-card"><strong>ILT20</strong><span>6 franchises · T20 · Double round-robin</span><button class="small" onclick="loadLeaguePreset('ilt20')">LOAD ILT20</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Create a League Season</h3>
+    <label>League name</label><input id="leagueName" maxlength="50" placeholder="e.g. National Premier League">
+    <label>Match format</label><select id="leagueFormat"><option value="t20">T20 — 20 overs</option><option value="odi">One Day — 50 overs</option></select>
+    <label>Teams (select 4 or more)</label><div id="leagueTeamChoices" class="team-grid"></div>
+    <label>League structure</label><select id="leagueRounds"><option value="1">Single round-robin — play each team once</option><option value="2">Double round-robin — home and away</option></select>
+    <label>Stadium / venue</label><select id="leagueVenue"><option>Franchise home grounds / mixed venues</option><option>Gaddafi Stadium, Lahore</option><option>National Bank Stadium, Karachi</option><option>Rawalpindi Cricket Stadium</option><option>Dubai International Cricket Stadium</option><option>Eden Gardens, Kolkata</option><option>Melbourne Cricket Ground</option></select>
+    <label>Pitch condition</label><select id="leaguePitch"><option value="balanced">Balanced pitch</option><option value="flat">Flat pitch — batting friendly</option><option value="green">Green pitch — pace and movement</option><option value="dry">Dry pitch — spin friendly</option></select>
+    <button onclick="createLeague()">CREATE LEAGUE SEASON</button>
+    <p class="small">Choose teams from League Teams (not National Teams). Open each fixture to play manually, use Hybrid mode, or simulate it. League teams use the Squad Management page for player lists.</p>
+  </div>
+  <div class="card"><h3>Current League</h3><div id="leagueSummary"><div class="empty">No league season created yet.</div></div>
+    <div id="leagueTable"></div><h3>Fixtures & Results</h3><div id="leagueMatches"></div>
+    <div class="actions"><button class="gold" onclick="simulateLeagueMatches()">SIMULATE REMAINING LEAGUE MATCHES</button><button onclick="createLeaguePlayoffs()">GENERATE TOP 4 PLAYOFFS</button><button class="danger" onclick="deleteLeague()">DELETE CURRENT LEAGUE</button></div>
+    <div id="leaguePlayoffs"></div><div id="leagueScorecard"></div>
+  </div>
+</section>
+
+<section id="tests" class="page">
+  <h2>Test Cricket Centre</h2>
+  <div class="card">
+    <h3>Create a Test match</h3>
+    <label>Match / series name</label><input id="testName" maxlength="50" placeholder="e.g. Pakistan vs Australia — 1st Test">
+    <label>Home team</label><select id="testHome"></select>
+    <label>Away team</label><select id="testAway"></select>
+    <label>Stadium / venue</label><select id="testVenue"><option>Gaddafi Stadium, Lahore</option><option>National Bank Stadium, Karachi</option><option>Rawalpindi Cricket Stadium</option><option>Lord's, London</option><option>Melbourne Cricket Ground</option><option>Sydney Cricket Ground</option><option>Eden Gardens, Kolkata</option><option>Dubai International Cricket Stadium</option><option>Newlands, Cape Town</option><option>R. Premadasa Stadium, Colombo</option></select>
+    <label>Pitch condition</label><select id="testPitch"><option value="balanced">Balanced</option><option value="flat">Flat — batting friendly</option><option value="green">Green — pace and movement</option><option value="dry">Dry — spin friendly</option></select>
+    <button onclick="createTestMatch()">CREATE TEST MATCH</button>
+  </div>
+  <div class="card"><h3>Current Test</h3><div id="testSummary"><div class="empty">No Test match created yet.</div></div><div id="testMatches"></div><div id="testScorecard"></div></div>
+  <p class="small">Test rules: two innings per team, 5 days, 90 overs per day. Choose Manual, Hybrid or Simulation. End an innings to declare or when all 10 wickets fall. A match still unfinished at the end of Day 5 is drawn.</p>
+</section>
+
+<section id="data" class="page">
+  <h2>Data & Backup</h2>
+  <div class="card">
+    <h3>Protect your progress</h3>
+    <p class="small">Your project saves data in this browser on this device. Export a backup before clearing browser data or moving to another phone.</p>
+    <div class="actions">
+      <button onclick="exportBackup()">EXPORT BACKUP</button>
+      <button class="secondary" onclick="$('importFile').click()">IMPORT BACKUP</button>
+      <input id="importFile" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(event)">
+    </div>
+  </div>
+  <div class="card">
+    <h3>Storage status</h3>
+    <p id="storageStatus" class="muted">Checking storage…</p>
+    <button class="danger" onclick="resetAllData()">RESET ALL APP DATA</button>
+    <p class="small">Reset permanently deletes registered teams, tournament, squads, trophies and player records from this browser. Export first if you need a backup.</p>
+  </div>
+</section>
+</main>
+
+<footer>CRICKET HQ V13 · Complete Cricket Edition · Saved locally on this device</footer>
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   CRICKET HQ V7 PRO
+   Complete local tournament manager
+   ========================================================= */
+
+const $ = id => document.getElementById(id);
+const STORAGE = {
+  teams:"cricketTeams",
+  tournament:"cricketTournament",
+  squads:"cricketSquads",
+  leadership:"cricketLeadership",
+  trophies:"cricketTrophyCabinet",
+  careerMatches:"cricketCareerMatches"
+};
+
+function readJSON(key,fallback){
+  try{
+    const raw=localStorage.getItem(key);
+    return raw===null?fallback:JSON.parse(raw);
+  }catch(error){
+    console.warn("Could not read",key,error);
+    return fallback;
+  }
+}
+
+let teams=readJSON(STORAGE.teams,[]);
+let leagueTeams=readJSON("cricketLeagueTeams",[]);
+let tournament=readJSON(STORAGE.tournament,null);
+let squads=readJSON(STORAGE.squads,{});
+let leadership=readJSON(STORAGE.leadership,{});
+let trophies=readJSON(STORAGE.trophies,[]);
+let careerMatches=readJSON(STORAGE.careerMatches,[]);
+let series=readJSON("cricketCurrentSeries",null);
+let league=readJSON("cricketCurrentLeague",null);
+let testMatch=readJSON("cricketCurrentTest",null);
+let toastTimer=null;
+let activeMatchContext=null;
+
+if(!Array.isArray(teams))teams=[];
+if(!Array.isArray(leagueTeams))leagueTeams=[];
+if(!squads||typeof squads!=="object")squads={};
+if(!leadership||typeof leadership!=="object")leadership={};
+if(!Array.isArray(trophies))trophies=[];
+if(!Array.isArray(careerMatches))careerMatches=[];
+if(series && (!Array.isArray(series.matches)||!series.home||!series.away))series=null;
+if(league && (!Array.isArray(league.teams)||!Array.isArray(league.matches)))league=null;
+if(tournament && !Array.isArray(tournament.matches))tournament.matches=[];
+if(tournament && !tournament.pitch)tournament.pitch="balanced";
+
+function notify(message){
+  const box=$("toast");
+  box.textContent=message;
+  box.style.display="block";
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>box.style.display="none",2400);
+}
+
+function captureActiveCompetitionMatch(){
+  if(!activeMatchContext)return;
+  const data=currentMatch();if(!data||data.match.status!=="completed"||!data.match.innings1||!data.match.innings2)return;
+  const m=data.match;
+  if(activeMatchContext.type==="series")archiveSeriesMatch(m);
+  if(activeMatchContext.type==="league")archiveLeagueMatch(m);
+  if(activeMatchContext.type==="league")advanceLeaguePlayoffs();
+}
+
+function saveAll(){
+  captureCompletedMatches();
+  captureActiveCompetitionMatch();
+  try{
+    localStorage.setItem(STORAGE.teams,JSON.stringify(teams));
+    localStorage.setItem("cricketLeagueTeams",JSON.stringify(leagueTeams));
+    localStorage.setItem(STORAGE.tournament,JSON.stringify(tournament));
+    localStorage.setItem(STORAGE.squads,JSON.stringify(squads));
+    localStorage.setItem(STORAGE.leadership,JSON.stringify(leadership));
+    localStorage.setItem(STORAGE.trophies,JSON.stringify(trophies));
+    localStorage.setItem(STORAGE.careerMatches,JSON.stringify(careerMatches));
+    localStorage.setItem("cricketCurrentSeries",JSON.stringify(series));
+    localStorage.setItem("cricketCurrentLeague",JSON.stringify(league));
+    localStorage.setItem("cricketCurrentTest",JSON.stringify(testMatch));
+  }catch(error){
+    alert("Storage is full or unavailable. Export your backup and check browser storage.");
+    console.error(error);
+  }
+  renderAll();
+}
+
+function saveSquadData(){
+  localStorage.setItem(STORAGE.squads,JSON.stringify(squads));
+  localStorage.setItem(STORAGE.leadership,JSON.stringify(leadership));
+}
+
+function openPage(id,button){
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  const target=$(id);
+  if(target)target.classList.add("active");
+  document.querySelectorAll("#navigation button").forEach(el=>el.classList.remove("active"));
+  if(button)button.classList.add("active");
+  else{
+    const nav=document.querySelector('#navigation button[data-page="'+id+'"]');
+    if(nav)nav.classList.add("active");
+  }
+  renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function addTeam(){
+  const name=$("teamName").value.trim();
+  if(!name)return alert("Enter a team name.");
+  if(teams.length>=32)return alert("Maximum 32 teams allowed.");
+  if(teams.some(t=>t.toLowerCase()===name.toLowerCase()))
+    return alert("That team already exists.");
+  teams.push(name);
+  $("teamName").value="";
+  saveAll();
+  notify("Team added.");
+}
+
+
+function addLeagueTeam(){
+  const name=$("leagueTeamName").value.trim();
+  if(!name)return alert("Enter a league team name.");
+  if(leagueTeams.length>=32)return alert("Maximum 32 league teams allowed.");
+  if(leagueTeams.some(t=>t.toLowerCase()===name.toLowerCase()))return alert("That league team already exists.");
+  if(teams.some(t=>t.toLowerCase()===name.toLowerCase()))return alert("That name is already used by a National Team. Choose a different name.");
+  leagueTeams.push(name);$("leagueTeamName").value="";saveAll();notify("League team added.");
+}
+function deleteLeagueTeam(index){
+  const name=leagueTeams[index];if(!name)return;
+  if(league&&league.teams.includes(name))return alert("This team belongs to the current league. Delete the league first.");
+  if(series&&(series.home===name||series.away===name))return alert("This team is used in the current series.");
+  if(!confirm("Delete "+name+" and its squad?"))return;
+  leagueTeams.splice(index,1);if(!teams.includes(name)){delete squads[name];delete leadership[name];}saveAll();
+}
+function moveNationalToLeagueTeam(){
+  const name=$("moveLeagueTeamSelect").value;if(!name)return alert("Choose a National Team first.");
+  if(tournament&&tournament.teams.includes(name))return alert("This team is used in your current tournament. Delete that tournament first.");
+  if(series&&(series.home===name||series.away===name))return alert("This team is used in your current international series. Delete that series first.");
+  if(leagueTeams.includes(name))return alert("This team is already registered as a League Team.");
+  teams=teams.filter(t=>t!==name);leagueTeams.push(name);saveAll();notify(name+" moved to League Teams. Squad and leadership preserved.");
+}
+function renderLeagueTeams(){
+  const count=$("leagueTeamCount"),list=$("leagueTeamList"),move=$("moveLeagueTeamSelect");if(!count||!list||!move)return;
+  const oldMove=move.value;move.innerHTML="";
+  const available=teams.filter(t=>!leagueTeams.includes(t));
+  available.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;move.append(option);});
+  if(available.includes(oldMove))move.value=oldMove;
+  if(!available.length){const option=document.createElement("option");option.value="";option.textContent="No National Teams available to move";move.append(option);}
+  count.textContent=leagueTeams.length;list.innerHTML="";
+  if(!leagueTeams.length){list.innerHTML='<div class="empty">No league teams registered yet.</div>';return;}
+  leagueTeams.forEach((name,index)=>{const row=document.createElement("div");row.className="team-row";const label=document.createElement("span");label.className="name";label.textContent=(index+1)+". "+name;const del=document.createElement("button");del.className="danger small";del.textContent="Delete";del.onclick=()=>deleteLeagueTeam(index);row.append(label,del);list.append(row);});
+}
+
+function deleteTeam(index){
+  const name=teams[index];
+  if(!name)return;
+  if(tournament&&tournament.teams.includes(name))
+    return alert("This team belongs to the current tournament. Delete the tournament first.");
+  if(series&&(series.home===name||series.away===name))return alert("This team belongs to the current series. Delete the series first.");
+  if(league&&league.teams.includes(name))return alert("This team belongs to the current league. Delete the league first.");
+  if(!confirm("Delete "+name+" and its squad?"))return;
+  teams.splice(index,1);
+  if(!leagueTeams.includes(name)){delete squads[name];delete leadership[name];}
+  saveAll();
+}
+
+function renderTeams(){
+  $("teamCount").textContent=teams.length;
+  const list=$("teamList");
+  list.innerHTML="";
+  if(!teams.length){
+    list.innerHTML='<div class="empty">No teams registered yet.</div>';
+    return;
+  }
+  teams.forEach((name,index)=>{
+    const row=document.createElement("div");
+    row.className="team-row";
+    const text=document.createElement("span");
+    text.className="name";
+    text.textContent=(index+1)+". "+name;
+    const del=document.createElement("button");
+    del.className="danger small";
+    del.textContent="Delete";
+    del.onclick=()=>deleteTeam(index);
+    row.append(text,del);
+    list.append(row);
+  });
+}
+
+function renderTeamChoices(){
+  const box=$("teamChoices");
+  if(!box)return;
+  const selected=new Set([...box.querySelectorAll('input[type="checkbox"]:checked')].map(el=>el.value));
+  box.innerHTML="";
+  if(!teams.length){
+    box.innerHTML='<div class="empty">Add teams in Team Management first.</div>';
+    return;
+  }
+  teams.forEach(team=>{
+    const label=document.createElement("label");
+    label.className="team-row";
+    const check=document.createElement("input");
+    check.type="checkbox";
+    check.value=team;
+    check.style.width="20px";
+    check.style.margin="0 8px 0 0";
+    check.checked=selected.has(team);
+    const span=document.createElement("span");
+    span.className="name";
+    span.textContent=team;
+    label.append(check,span);
+    box.append(label);
+  });
+}
+
+function selectAllTeams(value){
+  document.querySelectorAll("#teamChoices input[type=checkbox]")
+    .forEach(check=>check.checked=value);
+}
+
+function makeLeagueFixtures(selected){
+  const list=[];
+  const ring=selected.slice();
+  if(ring.length%2)ring.push(null);
+  const n=ring.length;
+  for(let round=0;round<n-1;round++){
+    for(let i=0;i<n/2;i++){
+      const home=ring[i];
+      const away=ring[n-1-i];
+      if(home&&away){
+        list.push({
+          id:makeId(),round:round+1,stage:"",
+          home,away,status:"upcoming",winner:null
+        });
+      }
+    }
+    const fixed=ring[0];
+    const rest=ring.slice(1);
+    rest.unshift(rest.pop());
+    ring.splice(0,ring.length,fixed,...rest);
+  }
+  return list;
+}
+
+function makeId(){
+  return "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+}
+
+function createTournament(){
+  const name=$("tourName").value.trim();
+  const format=$("tourFormat").value;
+  const limit=Number($("oversLimit").value);
+  const selected=[...document.querySelectorAll("#teamChoices input:checked")]
+    .map(el=>el.value);
+
+  if(!name)return alert("Enter a tournament name.");
+  if(selected.length<2)return alert("Select at least two teams.");
+  if(selected.length>32)return alert("Maximum 32 teams.");
+
+  if(!confirm("Create this tournament? Your current tournament will be replaced."))return;
+
+  let matches=[];
+  if(format==="league"){
+    matches=makeLeagueFixtures(selected);
+  }else{
+    const size=2**Math.ceil(Math.log2(selected.length));
+    const byes=size-selected.length;
+    const roundTeams=selected.slice();
+    const firstRound=[];
+    let cursor=0;
+
+    for(let i=0;i<byes;i++){
+      firstRound.push({
+        id:makeId(),round:1,stage:"Round of "+size,
+        home:roundTeams[cursor++],away:"BYE",
+        status:"completed",winner:roundTeams[cursor-1],bye:true
+      });
+    }
+    const remaining=roundTeams.slice(cursor);
+    for(let i=0;i<remaining.length;i+=2){
+      firstRound.push({
+        id:makeId(),round:1,stage:"Round of "+size,
+        home:remaining[i],away:remaining[i+1],
+        status:"upcoming",winner:null
+      });
+    }
+    matches=firstRound;
+  }
+
+  captureCompletedMatches();
+  tournament={
+    name,format,overs:limit,pitch:$("pitchCondition").value||"balanced",venue:$("venueSelect").value||"Gaddafi Stadium, Lahore",teams:selected.slice(),
+    matches,createdAt:new Date().toISOString(),
+    playoffsCreated:false,champion:null,qualifiedTeams:[]
+  };
+  saveAll();
+  $("tourName").value="";
+  notify("Tournament created successfully.");
+  openPage("fixtures");
+}
+
+function deleteTournament(){
+  if(!tournament)return alert("There is no tournament to delete.");
+  if(!confirm("Delete the current tournament and all its results? Registered teams and squads will stay."))return;
+  captureCompletedMatches();
+  tournament=null;
+  saveAll();
+  notify("Tournament deleted.");
+}
+
+function currentMatch(){
+  if(activeMatchContext){
+    let list=null;
+    if(activeMatchContext.type==="series"&&series)list=series.matches;
+    if(activeMatchContext.type==="league"&&league)list=[...league.matches,...(league.playoffs||[])];
+    if(activeMatchContext.type==="test"&&testMatch)list=[testMatch];
+    const match=list&&list.find(m=>m.id===activeMatchContext.id);
+    if(match)return {match,index:list.indexOf(match),source:activeMatchContext.type};
+    activeMatchContext=null;
+  }
+  if(!tournament)return null;
+  const select=$("matchSelect");
+  if(!select||select.value==="")return null;
+  const index=Number(select.value);
+  const match=tournament.matches[index];
+  return match?{match,index,source:"tournament"}:null;
+}
+
+function activeCompetition(){
+  if(!activeMatchContext)return null;
+  if(activeMatchContext.type==="series"&&series)return {type:"series",overs:series.overs,pitch:series.pitch,format:"series"};
+  if(activeMatchContext.type==="league"&&league)return {type:"league",overs:league.overs,pitch:league.pitch,format:"league"};
+  if(activeMatchContext.type==="test"&&testMatch)return {type:"test",overs:90,pitch:testMatch.pitch,format:"test"};
+  return null;
+}
+function openCompetitionMatch(type,id){
+  activeMatchContext={type,id};
+  openPage("scoring");
+  const title=type==="series"?"Series Match":type==="league"?"League Match":"Test Match";
+  $("matchArea").innerHTML='<p class="notice">'+title+' · '+(type==="series"?escapeHTML(series?.name||""):type==="league"?escapeHTML(league?.name||""):escapeHTML(testMatch?.name||""))+'</p>';
+  showMatch();
+}
+function getMatchOvers(){
+  const context=activeCompetition();
+  if(context&&context.type==="test")return 90;
+  return context&&Number(context.overs)>0?context.overs:(tournament&&Number(tournament.overs)>0?tournament.overs:20);
+}
+
+function getPlayers(team){
+  const saved=Array.isArray(squads[team])?squads[team]:[];
+  const result=saved.map(p=>p.name);
+  let counter=1;
+  while(result.length<11){
+    const candidate=team+" Player "+counter++;
+    if(!result.includes(candidate))result.push(candidate);
+  }
+  return result.slice(0,11);
+}
+
+function getBowlingPlayers(team){
+  const saved=Array.isArray(squads[team])?squads[team]:[];
+  const bowlingRoles=[
+    "Fast Bowler","Medium Pacer","Leg Spinner","Off Spinner",
+    "Left-arm Spinner","Bowling All-rounder"
+  ];
+  const eligible=saved.filter(p=>bowlingRoles.includes(p.role)).map(p=>p.name);
+  // Fill only genuinely empty squad slots with generated reserve players.
+  let counter=1;
+  while(eligible.length<Math.min(5,11-saved.length) && saved.length<11){
+    const candidate=team+" Player "+counter++;
+    if(!eligible.includes(candidate) && !saved.some(p=>p.name===candidate))eligible.push(candidate);
+  }
+  return eligible;
+}
+
+function newInnings(team){
+  const saved=Array.isArray(squads[team])?squads[team]:[];
+  const names=getPlayers(team);
+  return {
+    team,runs:0,wickets:0,balls:0,
+    bat:names.map((name,index)=>({name,role:(saved.find(p=>p.name===name)||{}).role||"",order:index,r:0,b:0,f:0,s:0,out:false})),
+    bowl:[],
+    striker:0,non:1,next:2,bowler:0,
+    extras:{wide:0,noball:0,bye:0,legbye:0}
+  };
+}
+
+function initBowling(innings,bowlingTeam){
+  let eligible=getBowlingPlayers(bowlingTeam);
+  if(!eligible.length)eligible=getPlayers(bowlingTeam); // keeps automatic simulation playable for older squads
+  innings.bowl=eligible.map(name=>({name,balls:0,runs:0,wickets:0}));
+  innings.bowler=0;
+}
+
+function startMatch(match,mode){
+  if(!match||!["upcoming","scheduled"].includes(match.status))
+    return alert("This match cannot be started.");
+  if(match.away==="BYE"){
+    match.status="completed";
+    match.winner=match.home;
+    match.bye=true;
+    saveAll();
+    return;
+  }
+  if(mode!=="simulation" && getBowlingPlayers(match.away).length===0)
+    return alert("Add at least one bowling-role player to "+match.away+" before starting.");
+  if(mode!=="simulation" && getBowlingPlayers(match.home).length===0)
+    return alert("Add at least one bowling-role player to "+match.home+" before starting.");
+  match.mode=mode;
+  match.status="live";
+  match.winner=null;
+  match.tied=false;
+  match.innings1=newInnings(match.home);
+  initBowling(match.innings1,match.away);
+  if(mode==="simulation"){
+    simulateFullMatch(match);
+  }else{
+    match.pendingOutcome=null;
+  }
+  saveAll();
+  showMatch();
+}
+
+function oversText(balls){
+  return Math.floor(balls/6)+"."+balls%6;
+}
+
+function activeInnings(match){
+  if(match&&match.testMatch){return match["innings"+match.inningsNo]||match.innings1;}
+  return match.innings2||match.innings1;
+}
+
+function swapBatters(innings){
+  const temp=innings.striker;
+  innings.striker=innings.non;
+  innings.non=temp;
+}
+
+function nextBatter(innings){
+  if(innings.next<innings.bat.length){
+    innings.striker=innings.next;
+    innings.next++;
+  }
+}
+
+function rotateBowler(innings){
+  if(!innings.bowl.length)return;
+  innings.bowler=(innings.bowler+1)%innings.bowl.length;
+}
+
+function legalBall(match){
+  const innings=activeInnings(match);
+  innings.balls++;
+  const bowler=innings.bowl[innings.bowler];
+  if(bowler)bowler.balls++;
+
+  if(innings.balls%6===0){
+    swapBatters(innings);
+    rotateBowler(innings);
+  }
+
+  if(match.testMatch){
+    match.dayBalls=(match.dayBalls||0)+1;
+    if(match.dayBalls>=540){endTestDay(match);return;}
+    if(innings.wickets>=10){finishInnings(match);return;}
+    const fourth=match.inningsNo===4;
+    if(fourth&&testChaseAchieved(match)){finishTestMatch(match,innings.team+" won by "+(10-innings.wickets)+" wickets");}
+    return;
+  }
+  const limit=getMatchOvers()*6;
+  if(innings.balls>=limit||innings.wickets>=10){
+    finishInnings(match);
+    return;
+  }
+
+  if(match.innings2&&innings.runs>match.innings1.runs){
+    finishInnings(match);
+  }
+}
+
+function score(type,value){
+  const data=currentMatch();
+  if(!data)return;
+  const match=data.match;
+  if(match.status!=="live")return;
+
+  const innings=activeInnings(match);
+  if(!innings||(!match.testMatch&&innings.balls>=getMatchOvers()*6)||innings.wickets>=10)return;
+  match.pendingOutcome=null;
+
+  const batter=innings.bat[innings.striker];
+  const bowler=innings.bowl[innings.bowler];
+
+  if(type==="run"){
+    innings.runs+=value;
+    batter.r+=value;
+    batter.b++;
+    if(value===4)batter.f++;
+    if(value===6)batter.s++;
+    if(bowler)bowler.runs+=value;
+    legalBall(match);
+    if(value%2)swapBatters(innings);
+  }else if(type==="wicket"){
+    innings.wickets++;
+    batter.b++;
+    batter.out=true;
+    if(bowler)bowler.wickets++;
+    legalBall(match);
+    if(innings.wickets<10)nextBatter(innings);
+  }else if(type==="wide"){
+    innings.runs++;
+    innings.extras.wide++;
+    if(bowler)bowler.runs++;
+  }else if(type==="noball"){
+    innings.runs++;
+    batter.b++;
+    innings.extras.noball++;
+    if(bowler)bowler.runs++;
+  }else if(type==="bye"||type==="legbye"){
+    innings.runs+=value;
+    batter.b++;
+    innings.extras[type]+=value;
+    legalBall(match);
+    if(value%2)swapBatters(innings);
+  }
+
+  saveAll();
+  showMatch();
+}
+
+function finishInnings(match){
+  if(match.testMatch){
+    if(match.status==="completed")return;
+    const n=match.inningsNo||1;
+    if(n===4){
+      const homeTotal=(match.innings1?.runs||0)+(match.innings3?.runs||0);
+      const awayTotal=(match.innings2?.runs||0)+(match.innings4?.runs||0);
+      if(awayTotal>homeTotal)finishTestMatch(match,match.away+" won by "+(10-(match.innings4?.wickets||0))+" wickets");
+      else if(homeTotal>awayTotal)finishTestMatch(match,match.home+" won by "+(homeTotal-awayTotal)+" runs");
+      else finishTestMatch(match,"Match tied");
+    }else{match.status="innings-break";match.nextInnings=n+1;}
+    return;
+  }
+  if(!match.innings2){
+    if(match.status==="completed")return;
+    match.status="innings-break";
+    return;
+  }
+
+  if(match.status==="completed")return;
+  const first=match.innings1.runs;
+  const second=match.innings2.runs;
+  match.status="completed";
+
+  if(second>first){
+    match.winner=match.away;
+    match.result=match.away+" won by "+(10-match.innings2.wickets)+" wickets";
+  }else if(second<first){
+    match.winner=match.home;
+    match.result=match.home+" won by "+(first-second)+" runs";
+  }else{
+    match.winner=null;
+    match.tied=true;
+    match.result="Match tied";
+    const knockout=activeCompetition()?!!match.stage:!!(tournament&&tournament.format==="knockout");
+    if(knockout){
+      const result=runSuperOver(match.home,match.away);
+      match.superOver=result;
+      match.winner=result.winner;
+      match.tied=false;
+      match.result=result.winner+" won the Super Over";
+    }
+  }
+  if(match.stage&&match.winner===null){
+    const result=runSuperOver(match.home,match.away);
+    match.superOver=result;
+    match.winner=result.winner;
+    match.tied=false;
+    match.result=result.winner+" won the Super Over";
+  }
+}
+
+function startSecondInnings(){
+  const data=currentMatch();
+  if(!data)return;
+  const match=data.match;
+  if(match.status!=="innings-break")return;
+  if(match.testMatch){
+    const n=match.nextInnings||2;
+    const batting=(n===2||n===4)?match.away:match.home;
+    const bowling=batting===match.home?match.away:match.home;
+    match.inningsNo=n;match["innings"+n]=newInnings(batting);initBowling(match["innings"+n],bowling);match.status="live";saveAll();showMatch();return;
+  }
+  match.innings2=newInnings(match.away);
+  initBowling(match.innings2,match.home);
+  match.status="live";
+  saveAll();
+  showMatch();
+}
+
+function runSuperOver(home,away){
+  let first=simulateSuperOver(home);
+  let second=simulateSuperOver(away);
+  let safety=0;
+  while(first.runs===second.runs&&safety<20){
+    first=simulateSuperOver(home);
+    second=simulateSuperOver(away);
+    safety++;
+  }
+  if(first.runs===second.runs){
+    second.runs++;
+  }
+  return {first,second,winner:first.runs>second.runs?home:away};
+}
+
+function simulateSuperOver(team){
+  let runs=0,wickets=0;
+  for(let ball=0;ball<6&&wickets<2;ball++){
+    const x=Math.random();
+    if(x<.06)wickets++;
+    else if(x<.34)runs+=0;
+    else if(x<.68)runs+=1;
+    else if(x<.79)runs+=2;
+    else if(x<.83)runs+=3;
+    else if(x<.96)runs+=4;
+    else runs+=6;
+  }
+  return {team,runs,wickets};
+}
+
+function simulateInnings(innings,limit,target){
+  let striker=0,non=1,next=2,bowler=0;
+  const pitch=tournament?.pitch||"balanced";
+  const pitchWicket=pitch==="green"?1.22:pitch==="dry"?1.12:pitch==="flat"?.82:1;
+  const shortFormat=limit<=20;
+  let safety=0;
+  while(innings.balls<limit*6&&innings.wickets<10&&
+        (target===null||innings.runs<=target)&&safety<limit*6*2){
+    safety++;
+    const bat=innings.bat[striker];
+    const bowl=innings.bowl[bowler]||innings.bowl[0];
+    if(!bat)break;
+    const x=Math.random();
+
+    // Extras are uncommon and do not consume a legal delivery when wide/no-ball.
+    if(x<.018){
+      innings.runs++; innings.extras.wide++; bowl.runs++;
+      continue;
+    }
+    if(x<.025){
+      innings.runs++; innings.extras.noball++; bat.b++; bowl.runs++;
+      continue;
+    }
+    if(x<.033){
+      const extraType=Math.random()<.5?"bye":"legbye";
+      const extraRuns=Math.random()<.72?1:2;
+      innings.runs+=extraRuns; innings.extras[extraType]+=extraRuns;
+      bowl.balls++; innings.balls++;
+      if(innings.balls%6===0){const temp=striker;striker=non;non=temp;bowler=(bowler+1)%innings.bowl.length;}
+      if(extraRuns%2){const temp=striker;striker=non;non=temp;}
+      continue;
+    }
+
+    // Batting position matters: the top order is more reliable; the tail is riskier.
+    const order=bat.order||0;
+    const role=bat.role||"";
+    const bowlingRole=["Fast Bowler","Medium Pacer","Leg Spinner","Off Spinner","Left-arm Spinner"].includes(role);
+    const topOrder=!bowlingRole&&(order<3 || role==="Opener" || role==="Top-order Batter");
+    const lowerOrder=bowlingRole||order>=8;
+    let wicketChance=topOrder?.021:lowerOrder?.047:.030;
+    wicketChance*=pitchWicket;
+    const outcome=Math.random();
+    if(outcome<wicketChance){
+      innings.wickets++; bat.b++; bat.out=true; bowl.wickets++;
+      bowl.balls++; innings.balls++;
+      if(innings.balls%6===0){const temp=striker;striker=non;non=temp;bowler=(bowler+1)%innings.bowl.length;}
+      if(innings.wickets<10&&next<innings.bat.length)striker=next++;
+    }else{
+      let runs=0;
+      // ODI innings average around a competitive 5–6 runs per over;
+      // shorter formats get a modest scoring lift.
+      const dot=shortFormat?.32:.42;
+      const single=shortFormat?.40:.40;
+      const two=shortFormat?.13:.10;
+      const three=shortFormat?.02:.015;
+      const four=shortFormat?.095:.055;
+      const six=shortFormat?.035:.01;
+      const roleBoost=["Opener","Top-order Batter","Middle-order Batter","Wicketkeeper Batter","Finisher","Batting All-rounder"].includes(role);
+      const boost=roleBoost?.012:0;
+      const d=Math.max(.30,dot-boost);
+      const one=d+single;
+      const twoEnd=one+two;
+      const threeEnd=twoEnd+three;
+      const fourEnd=threeEnd+four+boost*.5;
+      if(outcome<d)runs=0;
+      else if(outcome<one)runs=1;
+      else if(outcome<twoEnd)runs=2;
+      else if(outcome<threeEnd)runs=3;
+      else if(outcome<fourEnd)runs=4;
+      else runs=6;
+      // Tailenders can contribute, but substantial scores from them remain unusual.
+      if(lowerOrder&&runs>=4&&Math.random()<.30)runs=1;
+      innings.runs+=runs; bat.r+=runs; bat.b++;
+      if(runs===4)bat.f++; if(runs===6)bat.s++;
+      bowl.runs+=runs; bowl.balls++; innings.balls++;
+      if(innings.balls%6===0){const temp=striker;striker=non;non=temp;bowler=(bowler+1)%innings.bowl.length;}
+      if(runs%2){const temp=striker;striker=non;non=temp;}
+    }
+  }
+  innings.striker=striker; innings.non=non; innings.next=next; innings.bowler=bowler;
+}
+
+function simulateFullMatch(match){
+  const limit=getMatchOvers();
+  simulateInnings(match.innings1,limit,null);
+  match.status="innings-break";
+  match.innings2=newInnings(match.away);
+  initBowling(match.innings2,match.home);
+  match.status="live";
+  simulateInnings(match.innings2,limit,match.innings1.runs);
+  finishInnings(match);
+}
+
+function simulateTestMatch(match){
+  // Test simulation uses four innings and a five-day-equivalent 112-over cap per innings.
+  // Temporarily provide the Test pitch to the shared innings simulator without changing the user's tournament.
+  const previousTournament=tournament;
+  tournament={overs:112,pitch:match.pitch||"balanced",format:"test"};
+  try{
+    simulateInnings(match.innings1,112,null);
+    match.inningsNo=2;match.innings2=newInnings(match.away);initBowling(match.innings2,match.home);
+    simulateInnings(match.innings2,112,null);
+    match.inningsNo=3;match.innings3=newInnings(match.home);initBowling(match.innings3,match.away);
+    simulateInnings(match.innings3,112,null);
+    const homeTotal=match.innings1.runs+match.innings3.runs;
+    const awayFirst=match.innings2.runs;
+    const target=homeTotal-awayFirst+1;
+    if(target<=0){
+      markTestSimulationResult(match,match.away+" won by an innings and "+(awayFirst-homeTotal)+" runs");
+    }else{
+      match.inningsNo=4;match.innings4=newInnings(match.away);initBowling(match.innings4,match.home);
+      simulateInnings(match.innings4,112,target-1);
+      const awayTotal=awayFirst+match.innings4.runs;
+      match.day=5;match.dayBalls=0;
+      if(match.innings4.runs>=target){
+        markTestSimulationResult(match,match.away+" won by "+(10-match.innings4.wickets)+" wickets");
+      }else if(homeTotal>awayTotal){
+        markTestSimulationResult(match,match.home+" won by "+(homeTotal-awayTotal)+" runs");
+      }else if(homeTotal===awayTotal){
+        markTestSimulationResult(match,"Match tied");
+      }else{
+        markTestSimulationResult(match,"Match drawn");
+      }
+    }
+  }finally{
+    tournament=previousTournament;
+  }
+  if(match.status==="completed")archiveTestMatch(match);
+}
+
+function markTestSimulationResult(match,result){
+  match.status="completed";match.result=result;
+  match.winner=result.includes(match.home+" won")?match.home:result.includes(match.away+" won")?match.away:null;
+}
+
+function generateLuckyOutcome(match){
+  const pitch=activeCompetition()?.pitch||tournament?.pitch||"balanced";
+  const x=Math.random();
+  const wicketChance=pitch==="green"?.10:pitch==="dry"?.085:pitch==="flat"?.035:.06;
+  if(x<wicketChance)return {type:"wicket",value:0};
+  if(x<.09)return {type:"wide",value:1};
+  if(x<.12)return {type:"noball",value:1};
+  const y=Math.random();
+  if(y<.28)return {type:"run",value:0};
+  if(y<.62)return {type:"run",value:1};
+  if(y<.75)return {type:"run",value:2};
+  if(y<.78)return {type:"run",value:3};
+  if(y<.94)return {type:"run",value:4};
+  return {type:"run",value:6};
+}
+
+function chooseMode(mode){
+  if(activeMatchContext&&activeMatchContext.type==="test"){startTestMatch(mode);return;}
+  const data=currentMatch();
+  if(!data)return;
+  startMatch(data.match,mode);
+}
+
+function changePlayer(which,value){
+  const data=currentMatch();
+  if(!data||data.match.status!=="live")return;
+  const innings=activeInnings(data.match);
+  if(which==="striker")innings.striker=Number(value);
+  if(which==="non")innings.non=Number(value);
+  if(which==="bowler")innings.bowler=Number(value);
+  saveAll();
+  showMatch();
+}
+
+function renderInningsCard(innings,title){
+  if(!innings)return "";
+  let html='<div class="card"><h3>'+escapeHTML(title)+' — '+escapeHTML(innings.team)+'</h3>';
+  html+='<div class="score">'+innings.runs+'/'+innings.wickets+'</div>';
+  html+='<p class="small" style="text-align:center">Overs '+oversText(innings.balls)+'</p>';
+  html+='<h4>Batting</h4><div class="table-wrap"><table><thead><tr><th>Player</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr></thead><tbody>';
+  innings.bat.filter(p=>p.b>0||p.out).forEach(p=>{
+    html+='<tr><td>'+escapeHTML(p.name)+(p.out?' <span class="danger-text">(out)</span>':'')+'</td><td>'+p.r+'</td><td>'+p.b+'</td><td>'+p.f+'</td><td>'+p.s+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  html+='<h4>Bowling</h4><div class="table-wrap"><table><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th></tr></thead><tbody>';
+  innings.bowl.filter(p=>p.balls>0||p.wickets>0).forEach(p=>{
+    html+='<tr><td>'+escapeHTML(p.name)+'</td><td>'+oversText(p.balls)+'</td><td>'+p.runs+'</td><td>'+p.wickets+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  const ex=innings.extras||{wide:0,noball:0,bye:0,legbye:0};
+  html+='<p class="small">Extras — Wides: '+ex.wide+', No-balls: '+ex.noball+', Byes: '+ex.bye+', Leg-byes: '+ex.legbye+'</p></div>';
+  return html;
+}
+
+function showMatch(){
+  const box=$("matchArea");
+  if(!box)return;
+  box.innerHTML="";
+  const data=currentMatch();
+  if((!tournament&&!activeCompetition())||!data){
+    box.innerHTML='<div class="empty">Select a match to play or view its scorecard.</div>';
+    return;
+  }
+
+  const match=data.match;
+  const heading=document.createElement("h3");
+  heading.textContent=match.home+" vs "+match.away;
+  box.append(heading);
+  const competition=activeCompetition();
+  if(competition){const tag=document.createElement("p");tag.className="notice";tag.textContent=(competition.type==="series"?"INTERNATIONAL SERIES":competition.type==="league"?"FRANCHISE LEAGUE":"TEST CRICKET")+" · "+(competition.type==="series"?(series?.name||""):competition.type==="league"?(league?.name||""):(testMatch?.name||""));tag.textContent += " · VENUE: "+(competition.type==="series"?(series?.venue||"Not set"):competition.type==="league"?(league?.venue||"Mixed venues"):(testMatch?.venue||"Not set"));box.append(tag);}else if(tournament){const tag=document.createElement("p");tag.className="notice";tag.textContent="TOURNAMENT · VENUE: "+(tournament.venue||"Not set");box.append(tag);}
+
+  if(match.status==="bye"){
+    box.innerHTML+='<div class="success">BYE — '+escapeHTML(match.home)+' advances automatically.</div>';
+    return;
+  }
+
+  if(["upcoming","scheduled"].includes(match.status)){
+    const p=document.createElement("p");
+    p.className="muted";
+    p.textContent=(match.stage?match.stage+" · ":"")+"Choose how to play this match.";
+    const manual=document.createElement("button");
+    manual.textContent="MANUAL MODE";
+    manual.onclick=()=>chooseMode("manual");
+    const hybrid=document.createElement("button");
+    hybrid.className="gold";
+    hybrid.textContent="HYBRID — LUCK + YOUR CONTROL";
+    hybrid.onclick=()=>chooseMode("hybrid");
+    const sim=document.createElement("button");
+    sim.className="secondary";
+    sim.textContent="SIMULATE MATCH";
+    sim.onclick=()=>{if(confirm("Simulate both innings automatically?"))chooseMode("simulation");};
+    box.append(p,manual,hybrid,sim);
+    return;
+  }
+
+  if(match.innings1)box.innerHTML+=renderInningsCard(match.innings1,"1st Innings");
+  if(match.innings2)box.innerHTML+=renderInningsCard(match.innings2,match.testMatch?"2nd Innings":"2nd Innings");
+  if(match.testMatch&&match.innings3)box.innerHTML+=renderInningsCard(match.innings3,"3rd Innings");
+  if(match.testMatch&&match.innings4)box.innerHTML+=renderInningsCard(match.innings4,"4th Innings");
+
+  if(match.status==="completed"){
+    const result=document.createElement("div");
+    result.className="card";
+    const h=document.createElement("h2");
+    h.textContent=match.testMatch?(match.result||"TEST COMPLETED"):(match.winner?match.winner+" WON!":"MATCH TIED!");
+    result.append(h);
+    const p=document.createElement("p");
+    p.textContent=match.result||"Match completed.";
+    result.append(p);
+    if(match.superOver){
+      const so=document.createElement("p");
+      so.className="success";
+      so.textContent="SUPER OVER — "+match.superOver.first.team+": "+match.superOver.first.runs+
+        " | "+match.superOver.second.team+": "+match.superOver.second.runs;
+      result.append(so);
+    }
+    box.append(result);
+    return;
+  }
+
+  if(match.status==="innings-break"){
+    const p=document.createElement("p");
+    p.className="notice";
+    p.textContent=match.testMatch?"Innings "+(match.inningsNo||1)+" complete. Next: innings "+match.nextInnings+".":match.away+" need "+(match.innings1.runs+1)+" runs to win.";
+    const b=document.createElement("button");
+    b.textContent="START SECOND INNINGS";
+    b.onclick=startSecondInnings;
+    box.append(p,b);
+    return;
+  }
+
+  if(match.status!=="live")return;
+  const innings=activeInnings(match);
+  const limit=getMatchOvers();
+  const scoreCard=document.createElement("div");
+  scoreCard.className="card";
+  const pitch=activeCompetition()?.pitch||tournament?.pitch||"balanced";
+  const pitchName=({balanced:"Balanced",flat:"Flat",green:"Green",dry:"Dry"})[pitch]||"Balanced";
+  scoreCard.innerHTML='<div class="score">'+innings.runs+'/'+innings.wickets+'</div><p class="small" style="text-align:center">'+(match.testMatch?("Day "+match.day+" · Innings "+match.inningsNo+" · "+(90-Math.floor((match.dayBalls||0)/6))+" overs left today"):("Overs "+oversText(innings.balls)+" / "+limit))+' · '+innings.team+' batting · '+pitchName+' pitch</p>';
+  box.append(scoreCard);
+
+  const selects=document.createElement("div");
+  selects.className="card";
+  selects.innerHTML="<h3>On-field players</h3>";
+  const grid=document.createElement("div");
+  grid.className="player-selects";
+
+  [["striker","Striker",innings.bat,innings.striker],
+   ["non","Non-striker",innings.bat,innings.non],
+   ["bowler","Bowler",innings.bowl,innings.bowler]].forEach(([key,label,players,selected])=>{
+    const wrap=document.createElement("label");
+    wrap.textContent=label;
+    const select=document.createElement("select");
+    select.className="compact";
+    players.forEach((player,index)=>{
+      const option=document.createElement("option");
+      option.value=index;
+      option.textContent=player.name;
+      select.append(option);
+    });
+    select.value=selected;
+    select.onchange=()=>changePlayer(key,select.value);
+    wrap.append(select);
+    grid.append(wrap);
+  });
+  selects.append(grid);
+  box.append(selects);
+
+  if(match.mode==="hybrid"){
+    if(!match.pendingOutcome)match.pendingOutcome=generateLuckyOutcome(match);
+    const pending=match.pendingOutcome;
+    const suggestion=document.createElement("div");
+    suggestion.className="card";
+    const label=pending.type==="wicket"?"WICKET":pending.type==="run"?(pending.value+" RUN"+(pending.value===1?"":"S")):pending.type.toUpperCase();
+    suggestion.innerHTML="<h3>Lucky delivery</h3><p class='notice'>Engine suggestion: <strong>"+escapeHTML(label)+"</strong>. Accept it or choose any other outcome below.</p>";
+    const accept=document.createElement("button");
+    accept.className="gold";
+    accept.textContent="ACCEPT LUCKY OUTCOME";
+    accept.onclick=()=>score(pending.type,pending.value);
+    suggestion.append(accept);
+    box.append(suggestion);
+  }
+
+  const scoring=document.createElement("div");
+  scoring.className="card";
+  scoring.innerHTML="<h3>Ball-by-ball scoring</h3><p class='small'>Manual mode: choose any outcome. Hybrid mode: override the lucky suggestion whenever you want.</p>";
+  const runGrid=document.createElement("div");
+  runGrid.className="grid";
+  [0,1,2,3,4,6].forEach(runs=>{
+    const button=document.createElement("button");
+    button.textContent="+"+runs;
+    button.onclick=()=>score("run",runs);
+    runGrid.append(button);
+  });
+  const wicket=document.createElement("button");
+  wicket.className="danger";
+  wicket.textContent="WICKET";
+  wicket.onclick=()=>score("wicket",0);
+  runGrid.append(wicket);
+  scoring.append(runGrid);
+
+  const extraGrid=document.createElement("div");
+  extraGrid.className="extras";
+  [["WIDE","wide"],["NO BALL","noball"],["BYE","bye"],["LEG BYE","legbye"]].forEach(([label,type])=>{
+    const button=document.createElement("button");
+    button.className="secondary";
+    button.textContent=label;
+    button.onclick=()=>score(type,1);
+    extraGrid.append(button);
+  });
+  scoring.append(extraGrid);
+  box.append(scoring);
+  if(match.testMatch){const dayEnd=document.createElement("button");dayEnd.className="secondary";dayEnd.textContent="END DAY";dayEnd.onclick=()=>{if(confirm("End the current day?")){endTestDay(match);saveAll();showMatch();}};box.append(dayEnd);}
+  const finish=document.createElement("button");
+  finish.className="danger";
+  finish.textContent="END INNINGS";
+  finish.onclick=()=>{
+    if(confirm(match.testMatch?"Declare / end this innings?":"End this innings now?")){
+      if(match.testMatch){finishInnings(match);saveAll();showMatch();
+      }else if(match.innings2){
+        finishInnings(match);
+        saveAll();
+        showMatch();
+      }else{
+        match.status="innings-break";
+        saveAll();
+        showMatch();
+      }
+    }
+  };
+  box.append(finish);
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function renderFixtures(){
+  const box=$("fixtureList");
+  box.innerHTML="";
+  if(!tournament){
+    box.innerHTML='<div class="empty">No tournament created.</div>';
+    $("fixtureSummary").textContent="";
+    return;
+  }
+  const matches=tournament.matches;
+  const completed=matches.filter(m=>m.status==="completed").length;
+  $("fixtureSummary").textContent=tournament.name+" · "+matches.length+" matches · "+completed+" completed";
+  if(!matches.length){
+    box.innerHTML='<div class="empty">No fixtures available.</div>';
+    return;
+  }
+  matches.forEach((match,index)=>{
+    const row=document.createElement("div");
+    row.className="fixture-row";
+    const left=document.createElement("div");
+    left.style.flex="1";
+    const title=document.createElement("strong");
+    title.textContent=match.home+" vs "+match.away;
+    const sub=document.createElement("div");
+    sub.className="small";
+    sub.textContent=(match.stage||"Round "+match.round)+" · "+statusLabel(match);
+    left.append(title,sub);
+    const right=document.createElement("div");
+    right.style.textAlign="right";
+    const badge=document.createElement("span");
+    badge.className="pill "+statusClass(match);
+    badge.textContent=match.status==="completed"?(match.winner||"TIED"):statusLabel(match);
+    right.append(badge);
+    const open=document.createElement("button");
+    open.className="small";
+    open.textContent=match.status==="completed"?"Scorecard":"Open";
+    open.onclick=()=>{
+      activeMatchContext=null;
+      $("matchSelect").value=String(index);
+      openPage("scoring");
+    };
+    right.append(open);
+    row.append(left,right);
+    box.append(row);
+  });
+}
+
+function simulateTournament(){
+  if(!tournament)return alert("Create a tournament first.");
+  const pending=tournament.matches.filter(m=>["upcoming","scheduled"].includes(m.status));
+  if(!pending.length)return alert("There are no remaining matches to simulate.");
+  if(!confirm("Simulate all remaining matches? Existing results will stay unchanged."))return;
+
+  const simulateOne=match=>{
+    if(match.away==="BYE"){
+      match.status="completed";match.winner=match.home;match.bye=true;return;
+    }
+    match.mode="simulation";
+    match.status="live";
+    match.winner=null;
+    match.tied=false;
+    match.innings1=newInnings(match.home);
+    initBowling(match.innings1,match.away);
+    simulateFullMatch(match);
+  };
+
+  if(tournament.format==="knockout"){
+    let guard=0;
+    while(guard++<10){
+      const round=Math.max(1,...tournament.matches.map(m=>Number(m.round||1)));
+      const current=tournament.matches.filter(m=>Number(m.round||1)===round);
+      current.filter(m=>["upcoming","scheduled"].includes(m.status)).forEach(simulateOne);
+      if(current.some(m=>m.status!=="completed"))break;
+      const winners=current.map(m=>m.winner).filter(Boolean);
+      if(winners.length===1){tournament.champion=winners[0];break;}
+      if(!winners.length)break;
+      const nextRound=round+1;
+      const stage=winners.length===2?"Final":"Round of "+(2**Math.ceil(Math.log2(winners.length)));
+      for(let i=0;i<winners.length;i+=2){
+        if(i+1<winners.length){
+          tournament.matches.push({id:makeId(),home:winners[i],away:winners[i+1],round:nextRound,stage,status:"upcoming",winner:null});
+        }else{
+          tournament.matches.push({id:makeId(),home:winners[i],away:"BYE",round:nextRound,stage,status:"completed",winner:winners[i],bye:true});
+        }
+      }
+    }
+  }else{
+    tournament.matches.filter(m=>!m.stage&&["upcoming","scheduled"].includes(m.status)).forEach(simulateOne);
+    if(tournament.playoffsCreated){
+      let guard=0;
+      while(guard++<10){
+        const playoff=tournament.matches.filter(m=>m.stage);
+        if(!playoff.length)break;
+        const round=Math.max(...playoff.map(m=>Number(m.round||1)));
+        const current=playoff.filter(m=>Number(m.round||1)===round);
+        current.filter(m=>["upcoming","scheduled"].includes(m.status)).forEach(simulateOne);
+        if(current.some(m=>m.status!=="completed"))break;
+        const winners=current.map(m=>m.winner).filter(Boolean);
+        if(winners.length===1){tournament.champion=winners[0];break;}
+        if(!winners.length)break;
+        const nextRound=round+1;
+        const stage=winners.length===2?"Final":winners.length===4?"Semi-final":"Playoff Round "+nextRound;
+        for(let i=0;i<winners.length;i+=2){
+          if(i+1<winners.length){
+            tournament.matches.push({id:makeId(),home:winners[i],away:winners[i+1],round:nextRound,stage,status:"upcoming",winner:null});
+          }else{
+            tournament.matches.push({id:makeId(),home:winners[i],away:"BYE",round:nextRound,stage,status:"completed",winner:winners[i],bye:true});
+          }
+        }
+      }
+    }
+  }
+
+  saveAll();
+  notify(tournament.champion?"Tournament simulated. Champion: "+tournament.champion:"Remaining matches simulated.");
+  renderAll();
+}
+
+function statusLabel(match){
+  if(match.status==="completed")return match.winner?match.winner+" won": "Tied";
+  if(match.status==="live")return "Live";
+  if(match.status==="innings-break")return "Innings break";
+  if(match.status==="bye")return "Bye";
+  return "Upcoming";
+}
+
+function statusClass(match){
+  if(match.status==="completed")return match.winner?"done":"tie";
+  if(match.status==="live"||match.status==="innings-break")return "live";
+  return "upcoming";
+}
+
+function calculateStandings(){
+  if(!tournament)return [];
+  const rows={};
+  tournament.teams.forEach(team=>{
+    rows[team]={team,p:0,w:0,l:0,t:0,pts:0,rf:0,ra:0,ballsFor:0,ballsAgainst:0};
+  });
+
+  tournament.matches.filter(m=>!m.stage).forEach(match=>{
+    if(match.status!=="completed"||!match.innings1||!match.innings2)return;
+    const home=rows[match.home],away=rows[match.away];
+    if(!home||!away)return;
+
+    home.p++;away.p++;
+    home.rf+=match.innings1.runs;
+    home.ra+=match.innings2.runs;
+    home.ballsFor+=match.innings1.balls;
+    home.ballsAgainst+=match.innings2.balls;
+    away.rf+=match.innings2.runs;
+    away.ra+=match.innings1.runs;
+    away.ballsFor+=match.innings2.balls;
+    away.ballsAgainst+=match.innings1.balls;
+
+    if(match.winner===match.home){
+      home.w++;home.pts+=2;away.l++;
+    }else if(match.winner===match.away){
+      away.w++;away.pts+=2;home.l++;
+    }else{
+      home.t++;away.t++;home.pts++;away.pts++;
+    }
+  });
+
+  const result=Object.values(rows).map(row=>{
+    const ballsFor=Math.max(1,row.ballsFor);
+    const ballsAgainst=Math.max(1,row.ballsAgainst);
+    const nrr=row.rf/(ballsFor/6)-row.ra/(ballsAgainst/6);
+    row.nrr=nrr/Math.max(1,1);
+    return row;
+  });
+
+  result.sort((a,b)=>b.pts-a.pts||b.nrr-a.nrr||b.w-a.w);
+  return result;
+}
+
+function renderTable(){
+  const box=$("tableArea");
+  if(!tournament){
+    box.textContent="No tournament created.";
+    return;
+  }
+  if(tournament.format!=="league"){
+    box.innerHTML='<div class="empty">Points table is available for league tournaments.</div>';
+    return;
+  }
+  const rows=calculateStandings();
+  let html='<div class="table-wrap"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>Pts</th><th>NRR</th></tr></thead><tbody>';
+  rows.forEach((row,index)=>{
+    html+='<tr><td>'+(index+1)+'</td><td>'+escapeHTML(row.team)+'</td><td>'+row.p+'</td><td>'+row.w+'</td><td>'+row.l+'</td><td>'+row.t+'</td><td><strong>'+row.pts+'</strong></td><td>'+row.nrr.toFixed(3)+'</td></tr>';
+  });
+  html+='</tbody></table></div><p class="small">Win = 2 points · Tie = 1 point each · Loss = 0 points. NRR uses recorded innings and legal balls.</p>';
+  box.innerHTML=html;
+}
+
+function renderSquads(){
+  const teamSelect=$("squadTeam");
+  if(!teamSelect)return;
+  const previous=teamSelect.value;
+  teamSelect.innerHTML="";
+  [...new Set([...teams,...leagueTeams])].forEach(team=>{
+    const option=document.createElement("option");
+    option.value=team;
+    option.textContent=team;
+    teamSelect.append(option);
+  });
+  if([...teams,...leagueTeams].includes(previous))teamSelect.value=previous;
+
+  const team=teamSelect.value;
+  const list=$("squadList");
+  list.innerHTML="";
+  const captain=$("captainSelect");
+  const keeper=$("keeperSelect");
+  captain.innerHTML="";
+  keeper.innerHTML="";
+
+  if(!team){
+    list.innerHTML='<div class="empty">Register a team first.</div>';
+    return;
+  }
+  if(!Array.isArray(squads[team]))squads[team]=[];
+
+  if(!squads[team].length){
+    list.innerHTML='<div class="empty">No players added yet. Add your squad above.</div>';
+  }
+
+  squads[team].forEach((player,index)=>{
+    const row=document.createElement("div");
+    row.className="player-row";
+    const name=document.createElement("span");
+    name.className="name";
+    name.textContent=player.name;
+    const role=document.createElement("span");
+    role.className="pill";
+    role.textContent=player.role;
+    const del=document.createElement("button");
+    del.className="danger small";
+    del.textContent="Delete";
+    del.onclick=()=>{
+      if(!confirm("Delete "+player.name+"?"))return;
+      squads[team].splice(index,1);
+      if(leadership[team]){
+        if(leadership[team].captain===player.name)leadership[team].captain="";
+        if(leadership[team].keeper===player.name)leadership[team].keeper="";
+      }
+      saveSquadData();
+      renderSquads();
+    };
+    row.append(name,role,del);
+    list.append(row);
+  });
+
+  const empty1=document.createElement("option");
+  empty1.value="";
+  empty1.textContent="Not selected";
+  captain.append(empty1);
+  keeper.append(empty1.cloneNode(true));
+
+  squads[team].forEach(player=>{
+    [captain,keeper].forEach(select=>{
+      const option=document.createElement("option");
+      option.value=player.name;
+      option.textContent=player.name;
+      select.append(option);
+    });
+  });
+
+  captain.value=leadership[team]?.captain||"";
+  keeper.value=leadership[team]?.keeper||"";
+}
+
+function addPlayer(){
+  const team=$("squadTeam").value;
+  const name=$("playerName").value.trim();
+  const role=$("playerRole").value;
+  if(!team)return alert("Register a team first.");
+  if(!name)return alert("Enter a player name.");
+  if(!Array.isArray(squads[team]))squads[team]=[];
+  if(squads[team].length>=25)return alert("Maximum 25 players per team.");
+  if(squads[team].some(p=>p.name.toLowerCase()===name.toLowerCase()))
+    return alert("That player is already in the squad.");
+  squads[team].push({name,role});
+  $("playerName").value="";
+  saveSquadData();
+  renderSquads();
+  updateDashboard();
+  notify("Player added.");
+}
+
+function saveLeadership(type){
+  const team=$("squadTeam").value;
+  if(!team)return;
+  if(!leadership[team])leadership[team]={captain:"",keeper:""};
+  leadership[team][type]=$(type==="captain"?"captainSelect":"keeperSelect").value;
+  saveSquadData();
+  notify(type==="captain"?"Captain saved.":"Wicketkeeper saved.");
+}
+
+function generatePlayoffs(){
+  if(!tournament)return alert("Create a tournament first.");
+  if(tournament.format!=="league")return alert("Playoff qualification is for league tournaments.");
+  if(tournament.playoffsCreated)return alert("Playoffs have already been generated.");
+
+  const leagueMatches=tournament.matches.filter(m=>!m.stage);
+  if(leagueMatches.some(m=>m.status!=="completed"&&m.status!=="bye"))
+    return alert("Complete all league matches before generating playoffs.");
+
+  const standings=calculateStandings();
+  const n=standings.length;
+  const count=n<=2?2:n<=4?4:8;
+  const selected=standings.slice(0,count).map(row=>row.team);
+  const stage=count===2?"Final":count===4?"Semi-final":"Quarter-final";
+
+  const playoffMatches=[];
+  for(let i=0;i<count/2;i++){
+    const home=selected[i];
+    const away=selected[count-1-i];
+    playoffMatches.push({
+      id:makeId(),home,away,round:1,stage,
+      status:"upcoming",winner:null
+    });
+  }
+  tournament.matches.push(...playoffMatches);
+  tournament.qualifiedTeams=selected;
+  tournament.playoffsCreated=true;
+  saveAll();
+  notify("Playoffs generated.");
+  openPage("playoffs");
+}
+
+function progressPlayoffs(){
+  if(!tournament)return alert("No tournament found.");
+  const playoff=tournament.matches.filter(m=>m.stage);
+  if(!playoff.length)return alert("Generate playoffs first.");
+
+  const round=Math.max(...playoff.map(m=>Number(m.round||1)));
+  const current=playoff.filter(m=>Number(m.round||1)===round);
+  if(current.some(m=>m.status!=="completed"))
+    return alert("Complete every match in the current playoff round first.");
+
+  const winners=current.map(m=>m.winner).filter(Boolean);
+  if(winners.length!==current.length)
+    return alert("A completed match is missing its winner.");
+
+  if(winners.length===1){
+    tournament.champion=winners[0];
+    saveAll();
+    renderPlayoffs();
+    alert("🏆 CHAMPION: "+winners[0]);
+    return;
+  }
+
+  const nextRound=round+1;
+  const stage=winners.length===2?"Final":
+    winners.length===4?"Semi-final":
+    winners.length===8?"Quarter-final":"Playoff Round "+nextRound;
+  const next=[];
+
+  for(let i=0;i<winners.length;i+=2){
+    if(i+1<winners.length){
+      next.push({
+        id:makeId(),home:winners[i],away:winners[i+1],
+        round:nextRound,stage,status:"upcoming",winner:null
+      });
+    }else{
+      next.push({
+        id:makeId(),home:winners[i],away:"BYE",
+        round:nextRound,stage,status:"completed",
+        winner:winners[i],bye:true
+      });
+    }
+  }
+  tournament.matches.push(...next);
+  saveAll();
+  renderPlayoffs();
+  notify("Next playoff round generated.");
+}
+
+function saveCurrentTrophy(){
+  if(!tournament||!tournament.champion)return alert("The tournament has no champion yet.");
+  const existing=trophies.some(t=>t.tournamentId===tournament.createdAt&&t.tournamentName===tournament.name);
+  if(existing)return alert("This tournament is already saved in your Trophy Cabinet.");
+  trophies.unshift({
+    id:makeId(),tournamentId:tournament.createdAt||String(Date.now()),
+    tournamentName:tournament.name||"Unnamed Tournament",champion:tournament.champion,
+    format:tournament.format||"",overs:Number(tournament.overs)||0,
+    savedAt:new Date().toISOString()
+  });
+  saveAll();
+  notify("🏆 Trophy saved to your cabinet!");
+  openPage("cabinet");
+}
+
+function deleteTrophy(id){
+  const trophy=trophies.find(t=>t.id===id);
+  if(!trophy||!confirm("Remove this trophy from your cabinet?"))return;
+  trophies=trophies.filter(t=>t.id!==id);
+  saveAll();
+  notify("Trophy removed.");
+}
+
+function renderTrophyCabinet(){
+  const box=$("trophyList");
+  if(!box)return;
+  $("trophyCount").textContent=trophies.length;
+  box.innerHTML="";
+  if(!trophies.length){box.innerHTML='<div class="empty">No trophies saved yet. Finish a tournament and save its trophy.</div>';return;}
+  trophies.forEach(t=>{
+    const card=document.createElement("div"); card.className="fixture-row";
+    const info=document.createElement("div"); info.style.flex="1";
+    const title=document.createElement("strong"); title.textContent="🏆 "+t.tournamentName;
+    const winner=document.createElement("div"); winner.className="success"; winner.textContent="Champion: "+t.champion;
+    const meta=document.createElement("div"); meta.className="small";
+    const date=t.savedAt?new Date(t.savedAt).toLocaleDateString():"Date not recorded";
+    meta.textContent=(t.format?String(t.format).toUpperCase()+" · ":"")+(t.overs?t.overs+" overs · ":"")+"Saved "+date;
+    info.append(title,winner,meta);
+    const remove=document.createElement("button"); remove.className="danger small"; remove.textContent="Remove"; remove.onclick=()=>deleteTrophy(t.id);
+    card.append(info,remove); box.append(card);
+  });
+}
+
+function renderPlayoffs(){
+  const box=$("playoffList");
+  const champion=$("championCard");
+  if(!tournament){
+    box.innerHTML='<div class="empty">No tournament created.</div>';
+    champion.innerHTML="<h3>Champion</h3><p class='muted'>No tournament yet.</p>";
+    return;
+  }
+  const matches=tournament.matches.filter(m=>m.stage);
+  if(!matches.length){
+    box.innerHTML='<div class="empty">No playoffs generated yet.</div>';
+  }else{
+    box.innerHTML="";
+    matches.forEach((match,index)=>{
+      const row=document.createElement("div");
+      row.className="fixture-row";
+      const left=document.createElement("div");
+      left.style.flex="1";
+      const title=document.createElement("strong");
+      title.textContent=match.stage+" · "+match.home+" vs "+match.away;
+      const sub=document.createElement("div");
+      sub.className="small";
+      sub.textContent=statusLabel(match);
+      left.append(title,sub);
+      const right=document.createElement("div");
+      const open=document.createElement("button");
+      open.className="small";
+      open.textContent=match.status==="completed"?"Result":"Open match";
+      open.onclick=()=>{
+        const actualIndex=tournament.matches.indexOf(match);
+        activeMatchContext=null;
+        $("matchSelect").value=String(actualIndex);
+        openPage("scoring");
+      };
+      right.append(open);
+      row.append(left,right);
+      box.append(row);
+    });
+  }
+  if(tournament.champion){
+    const alreadySaved=trophies.some(t=>t.tournamentId===tournament.createdAt&&t.tournamentName===tournament.name);
+    champion.innerHTML='<h3>🏆 Tournament Champion</h3><div class="score">'+escapeHTML(tournament.champion)+'</div><p class="success">Congratulations to the champions!</p>'+
+      (alreadySaved?'<p class="small success">✓ Trophy saved in your cabinet.</p>':'<button class="gold" onclick="saveCurrentTrophy()">SAVE TROPHY TO CABINET</button>');
+  }else{
+    champion.innerHTML="<h3>Champion</h3><p class='muted'>The trophy is waiting to be won.</p>";
+  }
+}
+
+function updateDashboard(){
+  $("statTeams").textContent=teams.length;
+  $("statMatches").textContent=tournament?tournament.matches.length:0;
+  $("statCompleted").textContent=tournament?tournament.matches.filter(m=>m.status==="completed").length:0;
+  $("statPlayers").textContent=Object.values(squads).reduce((sum,list)=>sum+(Array.isArray(list)?list.length:0),0);
+  $("homeTournament").textContent=tournament?
+    tournament.name+" · "+tournament.format.toUpperCase()+" · "+tournament.overs+" overs":
+    "No tournament created yet.";
+}
+
+function renderMatchSelect(){
+  const select=$("matchSelect");
+  const old=select.value;
+  select.innerHTML="";
+  if(!tournament){
+    const option=document.createElement("option");
+    option.value="";
+    option.textContent="No tournament";
+    select.append(option);
+    return;
+  }
+  tournament.matches.forEach((match,index)=>{
+    const option=document.createElement("option");
+    option.value=String(index);
+    option.textContent=(match.stage||"R"+match.round)+" · "+match.home+" vs "+match.away;
+    select.append(option);
+  });
+  if([...select.options].some(option=>option.value===old))select.value=old;
+}
+
+function updateStorageStatus(){
+  try{
+    const used=new Blob([
+      localStorage.getItem(STORAGE.teams)||"",
+      localStorage.getItem("cricketLeagueTeams")||"",
+      localStorage.getItem(STORAGE.tournament)||"",
+      localStorage.getItem(STORAGE.squads)||"",
+      localStorage.getItem(STORAGE.leadership)||"",
+      localStorage.getItem(STORAGE.trophies)||"",
+      localStorage.getItem(STORAGE.careerMatches)||"",
+      localStorage.getItem("cricketCurrentSeries")||"",
+      localStorage.getItem("cricketCurrentLeague")||"",
+      localStorage.getItem("cricketCurrentTest")||""
+    ]).size;
+    $("storageStatus").textContent="App data is saved in this browser. Approximate stored data: "+(used/1024).toFixed(1)+" KB.";
+  }catch(error){
+    $("storageStatus").textContent="Browser storage status could not be checked.";
+  }
+}
+
+
+function cloneData(value){
+  return JSON.parse(JSON.stringify(value));
+}
+
+function captureCompletedMatches(){
+  if(!tournament||!Array.isArray(tournament.matches))return;
+  const known=new Set(careerMatches.map(item=>item.key));
+  tournament.matches.forEach(match=>{
+    if(match.status!=="completed"||!match.innings1||!match.innings2)return;
+    const key=String(tournament.createdAt||tournament.name||"tournament")+"_"+String(match.id||match.home+"_"+match.away);
+    if(known.has(key))return;
+    careerMatches.unshift({
+      key,
+      tournamentName:tournament.name||"Unnamed Tournament",
+      tournamentId:tournament.createdAt||"",
+      playedAt:new Date().toISOString(),
+      home:match.home||"",
+      away:match.away||"",
+      winner:match.winner||null,
+      innings1:cloneData(match.innings1),
+      innings2:cloneData(match.innings2)
+    });
+    known.add(key);
+  });
+}
+
+function getStatsMatches(){
+  const scope=$("statsScope")?.value||"career";
+  if(scope==="current"){
+    if(!tournament)return [];
+    return tournament.matches
+      .filter(m=>m.status==="completed"&&m.innings1&&m.innings2)
+      .map((m,index)=>({
+        key:String(tournament.createdAt||"current")+"_"+String(m.id||index),
+        tournamentName:tournament.name||"Current Tournament",
+        home:m.home,away:m.away,winner:m.winner||null,
+        innings1:m.innings1,innings2:m.innings2
+      }));
+  }
+  return careerMatches;
+}
+
+function buildStatistics(matches){
+  const batters={};
+  const bowlers={};
+  const teamTotals=[];
+  const individualScores=[];
+  const bowlingFigures=[];
+  matches.forEach(match=>{
+    [match.innings1,match.innings2,match.innings3,match.innings4].forEach((innings,index)=>{
+      if(!innings)return;
+      const battingTeam=innings.team|| (index===0?match.home:match.away);
+      const bowlingTeam=battingTeam===match.home?match.away:match.home;
+      teamTotals.push({team:battingTeam,runs:Number(innings.runs)||0,wickets:Number(innings.wickets)||0,overs:oversText(Number(innings.balls)||0),tournamentName:match.tournamentName||""});
+      (innings.bat||[]).forEach(player=>{
+        individualScores.push({name:player.name||"Unknown",team:battingTeam,runs:Number(player.r)||0,balls:Number(player.b)||0,tournamentName:match.tournamentName||""});
+        const name=player.name||"Unknown";
+        const key=battingTeam+"::"+name;
+        if(!batters[key])batters[key]={name,team:battingTeam,runs:0,balls:0,fours:0,sixes:0,dismissals:0,innings:0,notOuts:0,centuries:0,fifties:0};
+        const row=batters[key];
+        const runs=Number(player.r)||0, balls=Number(player.b)||0;
+        if(balls>0||runs>0||player.out)row.innings++;
+        row.runs+=runs; row.balls+=balls;
+        row.fours+=Number(player.f)||0; row.sixes+=Number(player.s)||0;
+        if(player.out)row.dismissals++;
+        else if(balls>0||runs>0)row.notOuts++;
+        if(runs>=100)row.centuries++;
+        else if(runs>=50)row.fifties++;
+      });
+      (innings.bowl||[]).forEach(player=>{
+        const name=player.name||"Unknown";
+        bowlingFigures.push({name,team:bowlingTeam,wickets:Number(player.wickets)||0,runs:Number(player.runs)||0,tournamentName:match.tournamentName||""});
+        const key=bowlingTeam+"::"+name;
+        if(!bowlers[key])bowlers[key]={name,team:bowlingTeam,runs:0,balls:0,wickets:0,innings:0,fiveWickets:0};
+        const row=bowlers[key];
+        const balls=Number(player.balls)||0, wickets=Number(player.wickets)||0;
+        if(balls>0||wickets>0)row.innings++;
+        row.runs+=Number(player.runs)||0;
+        row.balls+=balls; row.wickets+=wickets;
+        if(wickets>=5)row.fiveWickets++;
+      });
+    });
+  });
+  const bat=Object.values(batters).map(p=>({
+    ...p,
+    average:p.dismissals?p.runs/p.dismissals:(p.runs? p.runs : 0),
+    strikeRate:p.balls?p.runs*100/p.balls:0
+  }));
+  const bowl=Object.values(bowlers).map(p=>({
+    ...p,
+    average:p.wickets?p.runs/p.wickets:Infinity,
+    economy:p.balls?p.runs/(p.balls/6):0,
+    strikeRate:p.wickets?p.balls/p.wickets:Infinity
+  }));
+  return {bat,bowl,teamTotals,individualScores,bowlingFigures};
+}
+
+function statTable(title,headers,rows,emptyText){
+  let html='<div class="card"><h3>'+escapeHTML(title)+'</h3>';
+  if(!rows.length)return html+'<div class="empty">'+escapeHTML(emptyText||"No records yet.")+'</div></div>';
+  html+='<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+escapeHTML(h)+'</th>').join("")+'</tr></thead><tbody>';
+  rows.forEach(row=>{html+='<tr>'+row.map(cell=>'<td>'+escapeHTML(String(cell))+'</td>').join("")+'</tr>';});
+  return html+'</tbody></table></div></div>';
+}
+
+function renderStats(){
+  const box=$("statsArea");
+  if(!box)return;
+  const scope=$("statsScope")?.value||"career";
+  const matches=getStatsMatches();
+  const stats=buildStatistics(matches);
+  const bat=stats.bat, bowl=stats.bowl;
+  $("statsDescription").textContent=scope==="career"
+    ?"All completed matches count here, whether you save their tournament trophies or not. Career records are stored on this device and included in backups."
+    :(tournament?"Records from completed matches in "+tournament.name+".":"No current tournament. Create one to view tournament stats.");
+  if(!matches.length){
+    box.innerHTML='<div class="empty">No completed match scorecards found for this view yet.</div>';
+    return;
+  }
+  let html='<div class="stat-grid">'+
+    '<div class="stat"><span>COMPLETED MATCHES</span><strong>'+matches.length+'</strong></div>'+
+    '<div class="stat"><span>PLAYERS WITH RUNS</span><strong>'+bat.filter(p=>p.innings>0).length+'</strong></div>'+
+    '<div class="stat"><span>WICKETS RECORDED</span><strong>'+bowl.reduce((s,p)=>s+p.wickets,0)+'</strong></div>'+
+    '<div class="stat"><span>TOURNAMENTS</span><strong>'+new Set(matches.map(m=>m.tournamentName)).size+'</strong></div></div>';
+
+  const topRuns=[...bat].sort((a,b)=>b.runs-a.runs||b.average-a.average).slice(0,10);
+  const topScore=[...stats.individualScores].sort((a,b)=>b.runs-a.runs||a.balls-b.balls).slice(0,1);
+  const bestAvg=[...bat].filter(p=>p.innings>=2).sort((a,b)=>b.average-a.average).slice(0,10);
+  const bestSR=[...bat].filter(p=>p.balls>=10).sort((a,b)=>b.strikeRate-a.strikeRate).slice(0,10);
+  const most100=[...bat].filter(p=>p.centuries>0).sort((a,b)=>b.centuries-a.centuries||b.runs-a.runs).slice(0,10);
+  const topWickets=[...bowl].sort((a,b)=>b.wickets-a.wickets||a.average-b.average).slice(0,10);
+  const bestFigures=[...bowl].filter(p=>p.wickets>0).sort((a,b)=>b.wickets-a.wickets||a.runs-b.runs).slice(0,10);
+  const bestEconomy=[...bowl].filter(p=>p.balls>=12).sort((a,b)=>a.economy-b.economy).slice(0,10);
+  const bestBowlAvg=[...bowl].filter(p=>p.wickets>=2).sort((a,b)=>a.average-b.average).slice(0,10);
+  const bestBowlSR=[...bowl].filter(p=>p.wickets>=2).sort((a,b)=>a.strikeRate-b.strikeRate).slice(0,10);
+  const fiveHauls=[...bowl].filter(p=>p.fiveWickets>0).sort((a,b)=>b.fiveWickets-a.fiveWickets||b.wickets-a.wickets).slice(0,10);
+  const teamHigh=[...stats.teamTotals].sort((a,b)=>b.runs-a.runs).slice(0,10);
+
+  html+=statTable("Top Run Scorers",["Player","Team","Runs","Avg","SR"],topRuns.map(p=>[p.name,p.team,p.runs,p.average.toFixed(2),p.strikeRate.toFixed(1)]),"No batting records yet.");
+  html+=statTable("Highest Individual Score",["Player","Team","Score"],topScore.map(p=>[p.name,p.team,p.runs]));
+  html+=statTable("Best Batting Averages (minimum 2 innings)",["Player","Team","Average","Runs"],bestAvg.map(p=>[p.name,p.team,p.average.toFixed(2),p.runs]));
+  html+=statTable("Best Strike Rates (minimum 10 balls)",["Player","Team","SR","Runs / Balls"],bestSR.map(p=>[p.name,p.team,p.strikeRate.toFixed(1),p.runs+" / "+p.balls]));
+  html+=statTable("Most Centuries",["Player","Team","100s","50s","Runs"],most100.map(p=>[p.name,p.team,p.centuries,p.fifties,p.runs]));
+  html+=statTable("Top Wicket Takers",["Bowler","Team","Wickets","Avg","Econ"],topWickets.map(p=>[p.name,p.team,p.wickets,Number.isFinite(p.average)?p.average.toFixed(2):"—",p.economy.toFixed(2)]),"No bowling records yet.");
+  const figuresRanked=[...stats.bowlingFigures].sort((a,b)=>b.wickets-a.wickets||a.runs-b.runs).slice(0,10);
+  html+=statTable("Best Bowling Figures (per innings)",["Bowler","Team","Figures"],figuresRanked.map(p=>[p.name,p.team,p.wickets+"/"+p.runs]));
+  html+=statTable("Best Economy (minimum 2 overs)",["Bowler","Team","Economy","Wickets"],bestEconomy.map(p=>[p.name,p.team,p.economy.toFixed(2),p.wickets]));
+  html+=statTable("Best Bowling Average (minimum 2 wickets)",["Bowler","Team","Average","Wickets"],bestBowlAvg.map(p=>[p.name,p.team,p.average.toFixed(2),p.wickets]));
+  html+=statTable("Best Bowling Strike Rate (minimum 2 wickets)",["Bowler","Team","Balls / Wicket","Wickets"],bestBowlSR.map(p=>[p.name,p.team,p.strikeRate.toFixed(1),p.wickets]));
+  html+=statTable("Most 5-Wicket Hauls",["Bowler","Team","5W Hauls","Wickets"],fiveHauls.map(p=>[p.name,p.team,p.fiveWickets,p.wickets]));
+  html+=statTable("Highest Team Totals",["Team","Score","Overs","Tournament"],teamHigh.map(p=>[p.team,p.runs+"/"+p.wickets,p.overs,p.tournamentName]));
+  box.innerHTML=html;
+}
+
+
+function renderSeries(){
+  const home=$("seriesHome"),away=$("seriesAway");
+  if(!home||!away)return;
+  const oldHome=home.value,oldAway=away.value;
+  const options=teams.map(t=>'<option value="'+escapeHTML(t)+'">'+escapeHTML(t)+'</option>').join("");
+  home.innerHTML=options;away.innerHTML=options;
+  if(teams.includes(oldHome))home.value=oldHome;
+  if(teams.includes(oldAway))away.value=oldAway;
+  if(home.value===away.value&&teams.length>1)away.selectedIndex=1;
+  const summary=$("seriesSummary"),list=$("seriesMatches");
+  if(!series){summary.innerHTML='<div class="empty">No series created yet.</div>';list.innerHTML="";return;}
+  const wins1=series.matches.filter(m=>m.status==="completed"&&m.winner===series.home).length;
+  const wins2=series.matches.filter(m=>m.status==="completed"&&m.winner===series.away).length;
+  const ties=series.matches.filter(m=>m.status==="completed"&&!m.winner).length;
+  const done=series.matches.filter(m=>m.status==="completed").length;
+  let leader="Series in progress";
+  if(done===series.matches.length)leader=wins1>wins2?series.home+" won the series":wins2>wins1?series.away+" won the series":"Series drawn "+wins1+"–"+wins2;
+  else if(wins1>wins2)leader=series.home+" lead "+wins1+"–"+wins2;
+  else if(wins2>wins1)leader=series.away+" lead "+wins2+"–"+wins1;
+  summary.innerHTML='<div class="success"><strong>'+escapeHTML(series.name)+'</strong><br>'+series.format.toUpperCase()+' · '+series.overs+' overs · '+done+'/'+series.matches.length+' completed<br>Venue: '+escapeHTML(series.venue||"Not set")+'<br>'+escapeHTML(series.home)+' '+wins1+' – '+wins2+' '+escapeHTML(series.away)+' · Ties: '+ties+'<br><strong>'+escapeHTML(leader)+'</strong></div>';
+  list.innerHTML="";
+  series.matches.forEach((m,i)=>{
+    const row=document.createElement("div");row.className="fixture-row";
+    const left=document.createElement("div");left.style.flex="1";
+    left.innerHTML='<strong>Match '+(i+1)+': '+escapeHTML(m.home)+' vs '+escapeHTML(m.away)+'</strong><div class="small">'+escapeHTML(m.status==="completed"?(m.result||"Completed"):"Upcoming")+'</div>';
+    const actions=document.createElement("div");actions.className="actions";
+    const b=document.createElement("button");b.className="small";
+    if(m.status==="completed"){b.classList.add("secondary");b.textContent="SCORECARD";b.onclick=()=>showSeriesScorecard(i);}
+    else if(m.status==="upcoming"||m.status==="scheduled"){b.textContent="PLAY MATCH";b.onclick=()=>openCompetitionMatch("series",m.id);}
+    else{b.textContent="CONTINUE MATCH";b.onclick=()=>openCompetitionMatch("series",m.id);}
+    actions.append(b);row.append(left,actions);list.append(row);
+  });
+}
+function createSeries(){
+  if(teams.length<2)return alert("Register at least two teams first.");
+  const name=$("seriesName").value.trim(),home=$("seriesHome").value,away=$("seriesAway").value;
+  if(!name)return alert("Enter a series name.");
+  if(!home||!away||home===away)return alert("Choose two different teams.");
+  if(series&&!confirm("Replace the current series? Completed matches will remain in career records."))return;
+  const count=Number($("seriesCount").value),format=$("seriesFormat").value,overs=format==="odi"?50:20;
+  const matches=Array.from({length:count},(_,i)=>({id:makeId(),number:i+1,home:i%2===0?home:away,away:i%2===0?away:home,status:"upcoming",winner:null}));
+  series={name,home,away,format,overs,pitch:$("seriesPitch").value||"balanced",venue:$("seriesVenue").value||"Gaddafi Stadium, Lahore",createdAt:new Date().toISOString(),matches};
+  $("seriesName").value="";saveAll();notify("Series created.");
+}
+function archiveSeriesMatch(m){
+  if(!m||m.status!=="completed"||!m.innings1||!m.innings2)return;
+  const key="series_"+String(series.createdAt)+"_"+String(m.id);
+  if(careerMatches.some(x=>x.key===key))return;
+  careerMatches.unshift({key,tournamentName:series.name+" ("+series.format.toUpperCase()+" Series)",tournamentId:series.createdAt,playedAt:new Date().toISOString(),home:m.home,away:m.away,winner:m.winner||null,innings1:cloneData(m.innings1),innings2:cloneData(m.innings2)});
+}
+function simulateSeriesMatch(index){
+  if(!series)return;
+  const m=series.matches[index];if(!m||m.status==="completed")return;
+  const savedTournament=tournament,savedContext=activeMatchContext;
+  activeMatchContext={type:"series",id:m.id};
+  try{
+    tournament={overs:series.overs,pitch:series.pitch,format:"league"};
+    m.mode="simulation";m.status="live";m.winner=null;m.tied=false;
+    m.innings1=newInnings(m.home);initBowling(m.innings1,m.away);simulateFullMatch(m);
+  }finally{tournament=savedTournament;activeMatchContext=savedContext;}
+  archiveSeriesMatch(m);saveAll();notify("Series match completed.");
+}
+function simulateSeries(){
+  if(!series)return alert("Create a series first.");
+  const pending=series.matches.filter(m=>m.status!=="completed");
+  if(!pending.length)return alert("All series matches are already completed.");
+  if(!confirm("Simulate all "+pending.length+" remaining series matches?"))return;
+  pending.forEach(m=>simulateSeriesMatch(series.matches.indexOf(m)));
+  notify("Series completed.");
+}
+function showSeriesScorecard(index){
+  if(!series)return;
+  const m=series.matches[index];
+  if(!m)return;
+  let html='<div class="card"><h3>Match '+m.number+' — '+escapeHTML(m.home)+' vs '+escapeHTML(m.away)+'</h3>';
+  html+=renderInningsCard(m.innings1,"1st Innings")+renderInningsCard(m.innings2,"2nd Innings");
+  html+='<div class="success">'+escapeHTML(m.result||"Match completed")+'</div>';
+  html+='<button class="secondary small" onclick="$(\'seriesScorecard\').innerHTML=\'\'">CLOSE SCORECARD</button></div>';
+  $("seriesScorecard").innerHTML=html;
+}
+function deleteSeries(){
+  if(!series)return alert("No current series to delete.");
+  if(!confirm("Delete this series? Completed matches will remain in career records."))return;
+  series=null;saveAll();notify("Current series deleted.");
+}
+
+function renderLeague(){
+  const choices=$("leagueTeamChoices");if(!choices)return;
+  const selected=new Set([...(choices.querySelectorAll("input:checked"))].map(x=>x.value));
+  (league?.teams||[]).forEach(x=>selected.add(x));
+  choices.innerHTML="";
+  if(!leagueTeams.length)choices.innerHTML='<div class="empty">Register league teams in League Teams first.</div>';
+  leagueTeams.forEach(team=>{
+    const label=document.createElement("label");label.className="check-row";
+    const input=document.createElement("input");input.type="checkbox";input.value=team;input.checked=selected.has(team);
+    label.append(input,document.createTextNode(" "+team));choices.append(label);
+  });
+  const summary=$("leagueSummary"),table=$("leagueTable"),list=$("leagueMatches"),playoffs=$("leaguePlayoffs");
+  if(!league){summary.innerHTML='<div class="empty">No league season created yet.</div>';table.innerHTML="";list.innerHTML="";playoffs.innerHTML="";return;}
+  const rows=leagueStandings();const done=league.matches.filter(m=>m.status==="completed").length;
+  summary.innerHTML='<div class="success"><strong>'+escapeHTML(league.name)+'</strong><br>'+league.format.toUpperCase()+' · '+league.overs+' overs · '+league.teams.length+' teams · '+(league.rounds===2?'Double':'Single')+' round-robin<br>Venue: '+escapeHTML(league.venue||'Mixed venues')+'<br>'+done+'/'+league.matches.length+' league matches completed'+(league.champion?'<br><strong>🏆 Champions: '+escapeHTML(league.champion)+'</strong>':"")+'</div>';
+  let html='<div class="table-wrap"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>Pts</th><th>NRR</th></tr></thead><tbody>';
+  rows.forEach((r,i)=>html+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(r.team)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.t+'</td><td><strong>'+r.pts+'</strong></td><td>'+r.nrr.toFixed(3)+'</td></tr>');
+  table.innerHTML=html+'</tbody></table></div><p class="small">Win = 2 points · Tie = 1 point · NRR is calculated from completed league matches.</p>';
+  list.innerHTML="";
+  league.matches.filter(m=>!m.stage).forEach((m)=>{
+    const row=document.createElement("div");row.className="fixture-row";
+    const left=document.createElement("div");left.style.flex="1";
+    left.innerHTML='<strong>Round '+m.round+': '+escapeHTML(m.home)+' vs '+escapeHTML(m.away)+'</strong><div class="small">'+escapeHTML(m.status==="completed"?(m.result||"Completed"):"Upcoming")+'</div>';
+    const b=document.createElement("button");b.className="small";b.textContent=m.status==="completed"?"SCORECARD":(m.status==="live"||m.status==="innings-break"?"CONTINUE":"PLAY MATCH");b.onclick=()=>m.status==="completed"?showLeagueScorecard(m.id):openCompetitionMatch("league",m.id);
+    row.append(left,b);list.append(row);
+  });
+  playoffs.innerHTML="";
+  if(league.playoffs&&league.playoffs.length){
+    let ph='<h3>🏆 Top 4 Playoffs</h3>';
+    league.playoffs.forEach(m=>{ph+='<div class="fixture-row"><div style="flex:1"><strong>'+escapeHTML(m.stage)+' · '+escapeHTML(m.home)+' vs '+escapeHTML(m.away)+'</strong><div class="small">'+escapeHTML(m.status==="completed"?(m.result||"Completed"):"Upcoming")+'</div></div><button class="small" onclick="'+(m.status==="completed"?'showLeagueScorecard(\''+m.id+'\')':'openCompetitionMatch(\'league\',\''+m.id+'\')')+'">'+(m.status==="completed"?'SCORECARD':(m.status==="live"||m.status==="innings-break"?'CONTINUE':'PLAY MATCH'))+'</button></div>';});
+    playoffs.innerHTML=ph;
+  }
+}
+function createLeague(){
+  if(league&&!confirm("Replace the current league? Completed matches remain in career stats."))return;
+  const name=$("leagueName").value.trim();const chosen=[...$("leagueTeamChoices").querySelectorAll('input:checked')].map(x=>x.value);
+  if(!name)return alert("Enter a league name.");if(chosen.length<4)return alert("Select at least four teams.");
+  const rounds=Number($("leagueRounds").value),format=$("leagueFormat").value,overs=format==="odi"?50:20;
+  let pool=[...chosen];if(pool.length%2)pool.push("BYE");const n=pool.length,half=n/2,fixtures=[];let rotating=[...pool];
+  for(let r=0;r<n-1;r++){
+    for(let i=0;i<half;i++){
+      const a=rotating[i],b=rotating[n-1-i];if(a!=="BYE"&&b!=="BYE")fixtures.push({id:makeId(),round:r+1,home:r%2===0?a:b,away:r%2===0?b:a,status:"upcoming",winner:null});
+    }
+    rotating=[rotating[0],rotating[n-1],...rotating.slice(1,n-1)];
+  }
+  const first=[...fixtures];if(rounds===2)fixtures.push(...first.map(m=>({id:makeId(),round:m.round+n-1,home:m.away,away:m.home,status:"upcoming",winner:null})));
+  league={name,teams:chosen,format,overs,rounds,pitch:$("leaguePitch").value||"balanced",venue:$("leagueVenue").value||"Franchise home grounds / mixed venues",createdAt:new Date().toISOString(),matches:fixtures,playoffs:[],champion:null};
+  $("leagueName").value="";saveAll();notify("League season created.");
+}
+function leagueStandings(){
+  if(!league)return[];
+  const rows=league.teams.map(team=>({team,p:0,w:0,l:0,t:0,pts:0,forRuns:0,forBalls:0,againstRuns:0,againstBalls:0,nrr:0}));
+  league.matches.filter(m=>!m.stage&&m.status==="completed"&&m.innings1&&m.innings2).forEach(m=>{
+    const h=rows.find(x=>x.team===m.home),a=rows.find(x=>x.team===m.away);if(!h||!a)return;
+    h.p++;a.p++;if(m.winner===m.home){h.w++;h.pts+=2;a.l++;}else if(m.winner===m.away){a.w++;a.pts+=2;h.l++;}else{h.t++;a.t++;h.pts++;a.pts++;}
+    h.forRuns+=m.innings1.runs||0;h.forBalls+=m.innings1.balls||0;h.againstRuns+=m.innings2.runs||0;h.againstBalls+=m.innings2.balls||0;
+    a.forRuns+=m.innings2.runs||0;a.forBalls+=m.innings2.balls||0;a.againstRuns+=m.innings1.runs||0;a.againstBalls+=m.innings1.balls||0;
+  });
+  rows.forEach(r=>{const overs=b=>Math.floor(b/6)+(b%6)/6;const scored=r.forBalls? r.forRuns/overs(r.forBalls):0;const conceded=r.againstBalls?r.againstRuns/overs(r.againstBalls):0;r.nrr=scored-conceded;});
+  return rows.sort((a,b)=>b.pts-a.pts||b.nrr-a.nrr||b.w-a.w);
+}
+function archiveLeagueMatch(m){
+  if(!league||!m||m.status!=="completed"||!m.innings1||!m.innings2)return;
+  const key="league_"+league.createdAt+"_"+m.id;if(careerMatches.some(x=>x.key===key))return;
+  careerMatches.unshift({key,tournamentName:league.name+" (League)",tournamentId:league.createdAt,playedAt:new Date().toISOString(),home:m.home,away:m.away,winner:m.winner||null,innings1:cloneData(m.innings1),innings2:cloneData(m.innings2)});
+}
+function simulateLeagueMatch(id){
+  if(!league)return;const m=[...league.matches,...(league.playoffs||[])].find(x=>x.id===id);if(!m||m.status==="completed")return;
+  const saved=tournament,savedContext=activeMatchContext;activeMatchContext={type:"league",id};try{tournament={overs:league.overs,pitch:league.pitch,format:m.stage?"knockout":"league"};m.status="live";m.mode="simulation";m.innings1=newInnings(m.home);initBowling(m.innings1,m.away);simulateFullMatch(m);}finally{tournament=saved;activeMatchContext=savedContext;}
+  archiveLeagueMatch(m);advanceLeaguePlayoffs();saveAll();notify("League match completed.");
+}
+function simulateLeagueMatches(){
+  if(!league)return alert("Create a league first.");const pending=league.matches.filter(m=>m.status!=="completed");if(!pending.length)return alert("All league fixtures are completed.");
+  if(!confirm("Simulate all "+pending.length+" remaining league matches?"))return;
+  pending.forEach(m=>simulateLeagueMatch(m.id));notify("League fixtures completed.");
+}
+function createLeaguePlayoffs(){
+  if(!league)return alert("Create a league first.");if(league.matches.some(m=>m.status!=="completed"))return alert("Complete every league fixture before playoffs.");if(league.playoffs?.length)return alert("Playoffs have already been generated.");
+  const top=leagueStandings();if(top.length<4)return alert("Four teams are required.");
+  league.playoffs=[{id:makeId(),stage:"Qualifier 1",home:top[0].team,away:top[3].team,status:"upcoming",winner:null},{id:makeId(),stage:"Qualifier 2",home:top[1].team,away:top[2].team,status:"upcoming",winner:null}];saveAll();notify("Top 4 playoffs generated.");
+}
+function advanceLeaguePlayoffs(){
+  if(!league||!league.playoffs||league.playoffs.length<2)return;
+  const q1=league.playoffs[0],q2=league.playoffs[1];if(q1.status!=="completed"||q2.status!=="completed")return;
+  if(!league.playoffs.some(m=>m.stage==="Final"))league.playoffs.push({id:makeId(),stage:"Final",home:q1.winner,away:q2.winner,status:"upcoming",winner:null});
+  const final=league.playoffs.find(m=>m.stage==="Final");if(final.status==="completed")league.champion=final.winner;
+}
+function showLeagueScorecard(id){
+  if(!league)return;const m=[...league.matches,...(league.playoffs||[])].find(x=>x.id===id);if(!m||!m.innings1)return;
+  let html='<div class="card"><h3>'+escapeHTML(m.stage||('Round '+m.round))+' — '+escapeHTML(m.home)+' vs '+escapeHTML(m.away)+'</h3>';
+  html+=renderInningsCard(m.innings1,"1st Innings")+renderInningsCard(m.innings2,"2nd Innings")+'<div class="success">'+escapeHTML(m.result||"Match completed")+'</div><button class="secondary small" onclick="$(\'leagueScorecard\').innerHTML=\'\'">CLOSE SCORECARD</button></div>';
+  $("leagueScorecard").innerHTML=html;
+}
+function deleteLeague(){if(!league)return alert("No current league.");if(!confirm("Delete this league? Completed matches remain in career records."))return;league=null;saveAll();notify("Current league deleted.");}
+
+function renderTestCentre(){
+  const h=$("testHome"),a=$("testAway");if(!h||!a)return;
+  const oldH=h.value,oldA=a.value;const opts=teams.map(t=>'<option value="'+escapeHTML(t)+'">'+escapeHTML(t)+'</option>').join("");h.innerHTML=opts;a.innerHTML=opts;
+  if(teams.includes(oldH))h.value=oldH;if(teams.includes(oldA))a.value=oldA;if(h.value===a.value&&teams.length>1)a.selectedIndex=1;
+  const summary=$("testSummary"),list=$("testMatches");if(!testMatch){summary.innerHTML='<div class="empty">No Test match created yet.</div>';list.innerHTML="";return;}
+  const innings=[testMatch.innings1,testMatch.innings2,testMatch.innings3,testMatch.innings4].filter(Boolean);
+  let score=innings.map((x,i)=>'Innings '+(i+1)+': '+escapeHTML(x.team)+' '+x.runs+'/'+x.wickets+' ('+oversText(x.balls)+')').join('<br>');
+  summary.innerHTML='<div class="success"><strong>'+escapeHTML(testMatch.name)+'</strong><br>'+escapeHTML(testMatch.home)+' vs '+escapeHTML(testMatch.away)+'<br>Venue: '+escapeHTML(testMatch.venue||'Not set')+'<br>Day '+(testMatch.day||1)+' of 5 · '+(testMatch.status==='completed'?'Completed':testMatch.status==='live'?'In progress':'Ready')+'<br>'+score+(testMatch.result?'<br><strong>'+escapeHTML(testMatch.result)+'</strong>':'')+'</div>';
+  list.innerHTML='';const row=document.createElement('div');row.className='fixture-row';const label=document.createElement('div');label.style.flex='1';label.innerHTML='<strong>'+escapeHTML(testMatch.home)+' vs '+escapeHTML(testMatch.away)+'</strong><div class="small">'+escapeHTML(testMatch.status==='completed'?(testMatch.result||'Completed'):'Test match · 5 days')+'</div>';row.append(label);
+  if(testMatch.status==='completed'){const b=document.createElement('button');b.className='small';b.textContent='SCORECARD';b.onclick=showTestScorecard;row.append(b);}else{const b=document.createElement('button');b.className='small';b.textContent=testMatch.status==='upcoming'?'PLAY TEST':'CONTINUE TEST';b.onclick=()=>openCompetitionMatch('test',testMatch.id);row.append(b);}list.append(row);
+}
+function createTestMatch(){
+  if(teams.length<2)return alert('Register at least two National Teams first.');
+  const name=$("testName").value.trim(),home=$("testHome").value,away=$("testAway").value;
+  if(!name)return alert('Enter a Test match name.');if(!home||!away||home===away)return alert('Choose two different teams.');
+  if(testMatch&&!confirm('Replace the current Test match? Completed match will remain in career records.'))return;
+  testMatch={id:makeId(),testMatch:true,name,home,away,pitch:$("testPitch").value||'balanced',venue:$("testVenue").value||"Gaddafi Stadium, Lahore",status:'upcoming',day:1,dayBalls:0,inningsNo:1,nextInnings:2,winner:null,createdAt:new Date().toISOString()};
+  $("testName").value='';saveAll();notify('Test match created.');
+}
+function startTestMatch(mode){
+  if(!testMatch||testMatch.status!=='upcoming')return;
+  if(mode!=="simulation"&&(getBowlingPlayers(testMatch.home).length===0||getBowlingPlayers(testMatch.away).length===0))return alert('Add at least one bowling-role player to both teams first.');
+  testMatch.mode=mode;testMatch.status='live';testMatch.inningsNo=1;testMatch.day=1;testMatch.dayBalls=0;
+  testMatch.innings1=newInnings(testMatch.home);initBowling(testMatch.innings1,testMatch.away);
+  if(mode==="simulation")simulateTestMatch(testMatch);
+  saveAll();showMatch();
+}
+function testChaseAchieved(m){
+  const target=(m.innings1?.runs||0)+(m.innings3?.runs||0)-(m.innings2?.runs||0)+1;
+  return target>0&&(m.innings4?.runs||0)>=target;
+}
+function finishTestMatch(m,result){
+  m.status='completed';m.result=result;m.winner=result.includes(m.home+' won')?m.home:result.includes(m.away+' won')?m.away:null;
+  archiveTestMatch(m);saveAll();
+}
+function archiveTestMatch(m){
+  if(!m||m.status!=='completed'||careerMatches.some(x=>x.key==='test_'+m.id))return;
+  careerMatches.unshift({key:'test_'+m.id,tournamentName:m.name+' (Test)',tournamentId:m.createdAt,playedAt:new Date().toISOString(),home:m.home,away:m.away,winner:m.winner||null,innings1:cloneData(m.innings1),innings2:cloneData(m.innings2),innings3:cloneData(m.innings3),innings4:cloneData(m.innings4)});
+}
+function endTestDay(m){
+  if(!m||m.status!=='live')return;
+  if((m.day||1)>=5){finishTestMatch(m,'Match drawn');return;}
+  m.day=(m.day||1)+1;m.dayBalls=0;notify('Day '+(m.day-1)+' closed. Day '+m.day+' begins.');
+}
+function showTestScorecard(){
+  if(!testMatch)return;let html='<div class="card"><h3>'+escapeHTML(testMatch.name)+'</h3>';
+  [testMatch.innings1,testMatch.innings2,testMatch.innings3,testMatch.innings4].forEach((inn,i)=>{if(inn)html+=renderInningsCard(inn,'Innings '+(i+1));});
+  html+='<div class="success">'+escapeHTML(testMatch.result||'In progress')+'</div><button class="secondary small" onclick="document.getElementById(&quot;testScorecard&quot;).innerHTML=&quot;&quot;">CLOSE</button></div>';
+  $("testScorecard").innerHTML=html;
+}
+
+function renderAll(){
+  updateDashboard();
+  renderTeams();
+  renderLeagueTeams();
+  renderTeamChoices();
+  renderMatchSelect();
+  renderFixtures();
+  renderTable();
+  renderSquads();
+  renderPlayoffs();
+  renderTrophyCabinet();
+  renderStats();
+  renderSeries();
+  renderLeague();
+  renderTestCentre();
+  showMatch();
+  updateStorageStatus();
+}
+
+function exportBackup(){
+  const backup={
+    app:"CRICKET HQ",
+    version:13,
+    exportedAt:new Date().toISOString(),
+    teams,leagueTeams,tournament,squads,leadership,trophies,careerMatches,series,league,testMatch
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="cricket-hq-backup.json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  notify("Backup exported.");
+}
+
+function importBackup(event){
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data||!Array.isArray(data.teams)||!("tournament" in data))
+        throw new Error("This does not look like a CRICKET HQ backup.");
+      if(!confirm("Import backup? Current app data will be replaced."))return;
+      teams=data.teams;
+      leagueTeams=Array.isArray(data.leagueTeams)?data.leagueTeams:[];
+      tournament=data.tournament;
+      squads=data.squads||{};
+      leadership=data.leadership||{};
+      trophies=Array.isArray(data.trophies)?data.trophies:[];
+      careerMatches=Array.isArray(data.careerMatches)?data.careerMatches:[];
+      series=data.series||null;
+      league=data.league||null;
+      testMatch=data.testMatch||null;
+      captureCompletedMatches();
+      saveAll();
+      alert("Backup imported successfully.");
+    }catch(error){
+      alert("Import failed: "+error.message);
+    }finally{
+      event.target.value="";
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData(){
+  if(!confirm("This will permanently delete ALL CRICKET HQ data on this browser. Continue?"))return;
+  if(!confirm("Final warning: national teams, league teams, squads, tournament, trophies and results will be erased."))return;
+  teams=[];
+  leagueTeams=[];
+  activeMatchContext=null;
+  tournament=null;
+  squads={};
+  leadership={};
+  trophies=[];
+  careerMatches=[];
+  series=null;
+  league=null;
+  testMatch=null;
+  saveAll();
+  notify("All app data reset.");
+}
+
+const INTERNATIONAL_WHITEBALL_XIS = {
+  "Pakistan": { captain:"Sahibzada Farhan", keeper:"Khawaja Nafay", players:[
+    ["Sahibzada Farhan","Opener"],["Saim Ayub","Opener"],["Babar Azam","Top-order Batter"],["Fakhar Zaman","Middle-order Batter"],["Salman Ali Agha","Middle-order Batter"],["Khawaja Nafay","Wicketkeeper Batter"],["Shadab Khan","Bowling All-rounder"],["Faheem Ashraf","Bowling All-rounder"],["Shaheen Shah Afridi","Fast Bowler"],["Naseem Shah","Fast Bowler"],["Abrar Ahmed","Leg Spinner"]]},
+  "India": { captain:"Shubman Gill", keeper:"Sanju Samson", players:[
+    ["Abhishek Sharma","Opener"],["Rohit Sharma","Opener"],["Shubman Gill","Top-order Batter"],["Virat Kohli","Top-order Batter"],["Tilak Varma","Middle-order Batter"],["Sanju Samson","Wicketkeeper Batter"],["Hardik Pandya","Bowling All-rounder"],["Axar Patel","Bowling All-rounder"],["Kuldeep Yadav","Left-arm Spinner"],["Jasprit Bumrah","Fast Bowler"],["Arshdeep Singh","Fast Bowler"]]},
+  "Australia": { captain:"Mitchell Marsh", keeper:"Josh Inglis", players:[
+    ["Travis Head","Opener"],["Mitchell Marsh","Opener"],["Marnus Labuschagne","Top-order Batter"],["Josh Inglis","Wicketkeeper Batter"],["Cameron Green","Batting All-rounder"],["Tim David","Finisher"],["Cooper Connolly","Bowling All-rounder"],["Adam Zampa","Leg Spinner"],["Xavier Bartlett","Fast Bowler"],["Spencer Johnson","Fast Bowler"],["Mahli Beardman","Fast Bowler"]]},
+  "England": { captain:"Harry Brook", keeper:"Phil Salt", players:[
+    ["Phil Salt","Wicketkeeper Batter"],["Ben Duckett","Opener"],["Harry Brook","Top-order Batter"],["Jacob Bethell","Batting All-rounder"],["Tom Banton","Middle-order Batter"],["Will Jacks","Batting All-rounder"],["Sam Curran","Bowling All-rounder"],["Liam Dawson","Left-arm Spinner"],["Adil Rashid","Leg Spinner"],["Jofra Archer","Fast Bowler"],["Gus Atkinson","Fast Bowler"]]},
+  "South Africa": { captain:"Keshav Maharaj", keeper:"Quinton de Kock", players:[
+    ["Quinton de Kock","Wicketkeeper Batter"],["Jordan Hermann","Opener"],["Lhuan-dre Pretorius","Top-order Batter"],["Tristan Stubbs","Middle-order Batter"],["Dewald Brevis","Finisher"],["Corbin Bosch","Bowling All-rounder"],["Duan Jansen","Fast Bowler"],["Keshav Maharaj","Left-arm Spinner"],["Anrich Nortje","Fast Bowler"],["Lungi Ngidi","Fast Bowler"],["Bjorn Fortuin","Left-arm Spinner"]]},
+  "New Zealand": { captain:"Mitchell Santner", keeper:"Tom Latham", players:[
+    ["Finn Allen","Opener"],["Devon Conway","Wicketkeeper Batter"],["Will Young","Top-order Batter"],["Daryl Mitchell","Middle-order Batter"],["Glenn Phillips","Batting All-rounder"],["Tom Latham","Wicketkeeper Batter"],["Rachin Ravindra","Bowling All-rounder"],["Mitchell Santner","Bowling All-rounder"],["Matt Henry","Fast Bowler"],["Lockie Ferguson","Fast Bowler"],["Jacob Duffy","Fast Bowler"]]},
+  "Sri Lanka": { captain:"Kusal Mendis", keeper:"Kusal Mendis", players:[
+    ["Pathum Nissanka","Opener"],["Avishka Fernando","Opener"],["Kusal Mendis","Wicketkeeper Batter"],["Pavan Rathnayake","Middle-order Batter"],["Kamindu Mendis","Batting All-rounder"],["Dasun Shanaka","Finisher"],["Wanindu Hasaranga","Bowling All-rounder"],["Dunith Wellalage","Left-arm Spinner"],["Maheesh Theekshana","Off Spinner"],["Dushmantha Chameera","Fast Bowler"],["Asitha Fernando","Fast Bowler"]]},
+  "Bangladesh": { captain:"Litton Das", keeper:"Litton Das", players:[
+    ["Tanzid Hasan","Opener"],["Litton Das","Wicketkeeper Batter"],["Saif Hassan","Top-order Batter"],["Towhid Hridoy","Middle-order Batter"],["Yasir Ali","Middle-order Batter"],["Shamim Hossain","Finisher"],["Mahedi Hasan","Bowling All-rounder"],["Rishad Hossain","Leg Spinner"],["Taskin Ahmed","Fast Bowler"],["Mustafizur Rahman","Fast Bowler"],["Shoriful Islam","Fast Bowler"]]},
+  "Afghanistan": { captain:"Ibrahim Zadran", keeper:"Rahmanullah Gurbaz", players:[
+    ["Rahmanullah Gurbaz","Wicketkeeper Batter"],["Ibrahim Zadran","Opener"],["Sediqullah Atal","Top-order Batter"],["Hashmatullah Shahidi","Middle-order Batter"],["Azmatullah Omarzai","Bowling All-rounder"],["Mohammad Nabi","Bowling All-rounder"],["Rashid Khan","Leg Spinner"],["Noor Ahmad","Left-arm Spinner"],["Mujeeb Ur Rahman","Off Spinner"],["Fazalhaq Farooqi","Fast Bowler"],["Naveen-ul-Haq","Fast Bowler"]]},
+  "West Indies": { captain:"Shai Hope", keeper:"Shai Hope", players:[
+    ["Brandon King","Opener"],["Evin Lewis","Opener"],["Shai Hope","Wicketkeeper Batter"],["Nicholas Pooran","Middle-order Batter"],["Shimron Hetmyer","Middle-order Batter"],["Rovman Powell","Finisher"],["Roston Chase","Batting All-rounder"],["Romario Shepherd","Bowling All-rounder"],["Jason Holder","Bowling All-rounder"],["Akeal Hosein","Left-arm Spinner"],["Alzarri Joseph","Fast Bowler"]]}
+};
+
+const LEAGUE_PRESETS = {
+  ipl:{name:"IPL 2026",rounds:"2",teams:["Chennai Super Kings","Delhi Capitals","Gujarat Titans","Kolkata Knight Riders","Lucknow Super Giants","Mumbai Indians","Punjab Kings","Rajasthan Royals","Royal Challengers Bengaluru","Sunrisers Hyderabad"]},
+  psl:{name:"PSL 2026",rounds:"1",teams:["Islamabad United","Karachi Kings","Lahore Qalandars","Multan Sultans","Peshawar Zalmi","Quetta Gladiators","Hyderabad Kingsmen","Rawalpindiz"]},
+  ilt20:{name:"ILT20 2026-27",rounds:"2",teams:["Abu Dhabi Knight Riders","Desert Vipers","Dubai Capitals","Gulf Giants","MI Emirates","Sharjah Warriorz"]}
+};
+
+function loadInternationalXIs(){
+  if(!confirm("Load the 10 international white-ball XIs? Existing squads with players will not be overwritten."))return;
+  Object.entries(INTERNATIONAL_WHITEBALL_XIS).forEach(([team,pack])=>{
+    if(!teams.includes(team)&&teams.length<32)teams.push(team);
+    if(!Array.isArray(squads[team])||squads[team].length===0)squads[team]=pack.players.map(([name,role])=>({name,role}));
+    if(!leadership[team]||(!leadership[team].captain&&!leadership[team].keeper))leadership[team]={captain:pack.captain,keeper:pack.keeper};
+  });
+  saveAll();notify("10 international white-ball XIs loaded. You can edit every squad.");
+}
+
+function seedDefaultNationalXIs(){
+  if(teams.length===0){
+    Object.entries(INTERNATIONAL_WHITEBALL_XIS).forEach(([team,pack])=>{
+      teams.push(team);squads[team]=pack.players.map(([name,role])=>({name,role}));
+      leadership[team]={captain:pack.captain,keeper:pack.keeper};
+    });
+    try{localStorage.setItem(STORAGE.teams,JSON.stringify(teams));localStorage.setItem(STORAGE.squads,JSON.stringify(squads));localStorage.setItem(STORAGE.leadership,JSON.stringify(leadership));}catch(e){}
+  }
+}
+
+function loadLeaguePreset(key){
+  const preset=LEAGUE_PRESETS[key];if(!preset)return;
+  const missing=preset.teams.filter(name=>!leagueTeams.includes(name)&&!teams.includes(name));
+  if(leagueTeams.length+missing.length>32)return alert("There is not enough room for all preset franchises. Remove some League Teams first.");
+  if(!confirm("Load "+preset.name+" franchise teams into League Teams? Existing teams and squads will be preserved."))return;
+  preset.teams.forEach(name=>{if(!leagueTeams.includes(name)&&!teams.includes(name))leagueTeams.push(name);});
+  saveAll();
+  $("leagueName").value=preset.name;$("leagueFormat").value="t20";$("leagueRounds").value=preset.rounds;
+  const wanted=new Set(preset.teams);
+  document.querySelectorAll("#leagueTeamChoices input[type=checkbox]").forEach(box=>box.checked=wanted.has(box.value));
+  openPage("league");
+  document.querySelectorAll("#leagueTeamChoices input[type=checkbox]").forEach(box=>box.checked=wanted.has(box.value));
+  notify(preset.name+" teams loaded. Create the season when ready.");
+}
+
+/* Keep the selected scoring match visible after every render. */
+function renderInitial(){
+  renderAll();
+  if(tournament&&tournament.matches.length){
+    $("matchSelect").value="0";
+    showMatch();
+  }
+}
+
+/* Keyboard convenience: Enter adds a team or player in their input. */
+$("teamName").addEventListener("keydown",event=>{
+  if(event.key==="Enter")addTeam();
+});
+$("playerName").addEventListener("keydown",event=>{
+  if(event.key==="Enter")addPlayer();
+});
+$("leagueTeamName").addEventListener("keydown",event=>{
+  if(event.key==="Enter")addLeagueTeam();
+});
+
+seedDefaultNationalXIs();
+captureCompletedMatches();
+try{localStorage.setItem(STORAGE.careerMatches,JSON.stringify(careerMatches));}catch(error){}
+renderInitial();
+
+</script>
+</body>
+</html>
